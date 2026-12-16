@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Constant Algebraic Rank Bounds for Simple Minimal Σ^kΠΣΠ^d Identities in Characteristic Zero"
+version: "1.0.0"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "We resolve the open problem posed in the conclusions of Garg, Oliveira, and Sengupta (FOCS 2025, arXiv:2504.14729) and Garg, Oliveira, Sengupta, Shalmon, and Shpilka (CCC 2026, LIPIcs.CCC.2026.17), settling the qualitative characteristic-zero case of Conjecture 28 of Beecken, Mittmann, and Saxena (2013): there exists a function R(k, d) such that over every field K of characteristic zero and in any number of variables, every simple and minimal depth-4 identity sum_i=1^k prod_j=1^(m_i) P_i,j = 0 with deg(P_i,j) <= d satisfies trdeg_K(P_i,j) <= R(k, d) and dim_K span_K(P_i,j) <= C(R(k, d) + d, d). In particular R(4, 3) < infinity, and combined with Theorem 2 of Beecken, Mittmann, and Saxena this yields deterministic polynomial-time black-box polynomial identity testing for Sigma^k Pi Sigma Pi^d circuits for every fixed (k, d) in characteristic zero. Conversely, we give elementary infinite families refuting Gupta's colored radical Sylvester-Gallai conjectures (ECCC TR14-130, Conjectures 1, 30, 31, 32) even at c = 1, both for forms of exact degree d whenever k >= 4 and d >= 2, and for forms of degree at most d whenever k >= 3 and d >= 3 (including the degree <= d non-linear Edelstein-Kelly conjecture at k = 3, d >= 3), explaining why the induction must track the vanishing circuit identity across quotients rather than radical incidence alone. The proof proceeds by self-contained lexicographic induction on (d, k) from the base case k = 2 inside Ananyan-Hochster strong quotient rings, combining an outer priority-core and strong-span reduction with a terminating bounded-strength frozen-block construction, separated-sum anchor extraction, prime-height peeling, pre-quotient hull transfer, and an explicit cubic bound C_IB(d) = d(d+1)(d-2)/2 on disjoint-block non-primality."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/garg-oliveira-sengupta-shalmon-shpilka-2504-14729-spsp43"
+date-released: "2026-12-16"
+doi: "10.5281/zenodo.25264245"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25264245"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "polynomial identity testing"
+  - "depth-4 algebraic circuits"
+  - "algebraic rank bounds"
+  - "Ananyan-Hochster strength"
+  - "Sylvester-Gallai configurations"
+  - "Stillman conjecture"
+references:
+  - type: article
+    title: "Rank Bounds and PIT for Σ³ΠΣΠ^d circuits via a non-linear Edelstein-Kelly theorem"
+    authors:
+      - given-names: "Abhibhav"
+        family-names: "Garg"
+      - given-names: "Rafael"
+        family-names: "Oliveira"
+      - given-names: "Akash Kumar"
+        family-names: "Sengupta"
+    year: 2025
+    identifiers:
+      - type: other
+        value: "arXiv:2504.14729"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2504.14729"
