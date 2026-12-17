@@ -1,0 +1,105 @@
+name = "proof_ws"
+version = "0.1.0"
+defaultTargets = ["Defs", "BoundedStrength", "BoundedStrengthCaseB", "BoundedStrengthClosure", "Common", "CubicBertini", "CubicIrred", "CubicSpec", "DisjointBlocks", "DisjointCollapse", "DisjointNonPrime", "DisjointNonPrimeSI", "DisjointNonPrimeSII", "EvalLiftingHyp", "FrozenAndClosure", "NonPrimeBound", "OuterReduction", "PseudoDistance", "Reduction", "Regularization", "StrongQuotients", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Defs"
+roots = ["Defs"]
+
+[[lean_lib]]
+name = "BoundedStrength"
+roots = ["BoundedStrength"]
+
+[[lean_lib]]
+name = "BoundedStrengthCaseB"
+roots = ["BoundedStrengthCaseB"]
+
+[[lean_lib]]
+name = "BoundedStrengthClosure"
+roots = ["BoundedStrengthClosure"]
+
+[[lean_lib]]
+name = "Common"
+roots = ["Common"]
+
+[[lean_lib]]
+name = "CubicBertini"
+roots = ["CubicBertini"]
+
+[[lean_lib]]
+name = "CubicIrred"
+roots = ["CubicIrred"]
+
+[[lean_lib]]
+name = "CubicSpec"
+roots = ["CubicSpec"]
+
+[[lean_lib]]
+name = "DisjointBlocks"
+roots = ["DisjointBlocks"]
+
+[[lean_lib]]
+name = "DisjointCollapse"
+roots = ["DisjointCollapse"]
+
+[[lean_lib]]
+name = "DisjointNonPrime"
+roots = ["DisjointNonPrime"]
+
+[[lean_lib]]
+name = "DisjointNonPrimeSI"
+roots = ["DisjointNonPrimeSI"]
+
+[[lean_lib]]
+name = "DisjointNonPrimeSII"
+roots = ["DisjointNonPrimeSII"]
+
+[[lean_lib]]
+name = "EvalLiftingHyp"
+roots = ["EvalLiftingHyp"]
+
+[[lean_lib]]
+name = "FrozenAndClosure"
+roots = ["FrozenAndClosure"]
+
+[[lean_lib]]
+name = "NonPrimeBound"
+roots = ["NonPrimeBound"]
+
+[[lean_lib]]
+name = "OuterReduction"
+roots = ["OuterReduction"]
+
+[[lean_lib]]
+name = "PseudoDistance"
+roots = ["PseudoDistance"]
+
+[[lean_lib]]
+name = "Reduction"
+roots = ["Reduction"]
+
+[[lean_lib]]
+name = "Regularization"
+roots = ["Regularization"]
+
+[[lean_lib]]
+name = "StrongQuotients"
+roots = ["StrongQuotients"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]

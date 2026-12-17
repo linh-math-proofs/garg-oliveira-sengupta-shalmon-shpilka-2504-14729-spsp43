@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Constant Algebraic Rank Bounds for Simple Minimal Σ^kΠΣΠ^d Identities in Characteristic Zero"
+  description: "We resolve the open problem posed in the conclusion of Garg, Oliveira, and Sengupta (FOCS 2025, arXiv:2504.14729) and the open-questions discussion of Garg, Oliveira, Sengupta, Shalmon, and Shpilka (CCC 2026, LIPIcs.CCC.2026.17), settling the qualitative characteristic-zero case of Conjecture 28 of Beecken, Mittmann, and Saxena (2013): there exists a function R(k, d) such that over every field K of characteristic zero and in any number of variables, every simple and minimal depth-4 identity sum_i=1^k prod_j=1^(m_i) P_i,j = 0 with deg(P_i,j) <= d satisfies trdeg_K(P_i,j) <= R(k, d) and dim_K span_K(P_i,j) <= C(R(k, d) + d, d). In particular R(4, 3) < infinity, and combined with Theorem 2 of Beecken, Mittmann, and Saxena this yields deterministic polynomial-time black-box polynomial identity testing for Sigma^k Pi Sigma Pi^d circuits for every fixed (k, d) in characteristic zero. Conversely, we give elementary constant-sparsity infinite families refuting Gupta's colored radical Sylvester-Gallai conjectures (ECCC TR14-130, Conjectures 1, 30, 31, 32, and Section 6) even at c = 1 across every (k, d) outside d = 1 and (3, 2): in exact degree d for all k >= 4 and d >= 2, in mixed degrees <= d for all k >= 3 and d >= 3 (refuting the abstract degree <= d non-linear Edelstein-Kelly theorem as stated in FOCS 2025), and for all exact-degree triples 1 <= d_1 <= d_2, d_3 >= d_1 + d_2 + 1 at k = 3. The proof proceeds by self-contained lexicographic induction on (d, k) from the base case k = 2 inside Ananyan-Hochster strong quotient rings, combining an outer priority-core and pseudo-distance covering reduction with a terminating disjoint-block frozen output, unconditional bounded-dimension factorial closure, a disjoint-block Jacobian collapse bound, and a unified cubic disjoint-block non-primality bound C*_IB(d) = (d - 1)(d + 1)(d + 2)/2 valid across all degrees 1 <= m <= d."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["cs.CC", "math.AC", "math.AG", "cs.SC"]
+  msc2020: ["68Q25", "13P15", "13F15", "14Q20", "52C35"]
+
+sources:
+  - title: "Constant Algebraic Rank Bounds for Simple Minimal Σ^kΠΣΠ^d Identities in Characteristic Zero"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/garg-oliveira-sengupta-shalmon-shpilka-2504-14729-spsp43"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/garg-oliveira-sengupta-shalmon-shpilka-2504-14729-spsp43/blob/main/RESEARCH_NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "Rank Bounds and PIT for Σ³ΠΣΠ^d circuits via a non-linear Edelstein-Kelly theorem"
+    authors:
+      - "Abhibhav Garg"
+      - "Rafael Oliveira"
+      - "Akash Kumar Sengupta"
+    id: "arxiv:2504.14729"
+    type: "paper"
+    location: "https://arxiv.org/abs/2504.14729"
+    relationship: "background"
+    note: "Resolves the main open problem highlighted in Section 8 (Conclusion) of Garg-Oliveira-Sengupta (FOCS 2025, arXiv:2504.14729) and Section 1.3.4 of Garg-Oliveira-Sengupta-Shalmon-Shpilka (CCC 2026, doi:10.4230/LIPIcs.CCC.2026.17; Section 1.3 of ECCC TR26-084): proving algebraic rank bounds depending only on (k, d) for simple minimal Sigma^k Pi Sigma Pi^d identities in characteristic zero (qualitative form of Beecken-Mittmann-Saxena 2013, Conjecture 28 / arXiv:1102.2789 Conjecture 20), starting from the first open frontier (k, d) = (4, 3). Also constructs explicit constant-sparsity counterexamples refuting Gupta's colored radical Sylvester-Gallai formulations (ECCC TR14-130, Conjectures 1, 30, 31, 32, and Section 6) and arXiv:2504.14729 Conjecture 1.3, Theorem 1.4, and Theorem 1.7 as stated for mixed degrees <= d at k = 3, d >= 3."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Mechanized in 22 sorry-free Lean modules and independently verified in Lean using only the three standard axioms (propext, Quot.sound, Classical.choice; zero custom axioms): Depth4RankBound.mainQuotBound_le_three proves Theorem 3.1 (T(k, d)) for all 1 <= d <= 3, k >= 2, and e >= d, and Depth4RankBound.main_target (answer := true) proves Theorem 1.1 at the first open frontier (k, d) = (4, 3) (HasRankBound 4 3), explicitly conditioned on the three published prerequisite packages AH20Theorem (Ananyan-Hochster 2020 Theorem A), OS24Theorem (Oliveira-Sengupta 2024), and GOSTheorem (Garg-Oliveira-Sengupta 2025, SoCG 2025 / ECCC TR25-037 and FOCS 2025 / arXiv:2504.14729). The analytic proof of Theorem 1.1 for arbitrary d >= 4, Corollary 1.2 (PIT via BMS13), and Proposition 1.3 (counterexamples to Gupta's colored radical SG conjectures) are proved in RESEARCH_NOTE.pdf and not formalized in Lean."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Carbon"
+        - "Gemini 4 Neon"
+        - "Claude Fable 5.2"
+        - "Claude Opus 5.5"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "The language models Gemini 4 Carbon, Gemini 4 Neon, Claude Fable 5.2, and Claude Opus 5.5 did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at https://doi.org/10.5281/zenodo.25264245."
+
+fidelity:
+  divergences: "Three scoped differences between the Lean formalization and RESEARCH_NOTE.pdf: (1) Lean formalizes Theorem 3.1 for 1 <= d <= 3 and k >= 2 and Theorem 1.1 at the frontier (k, d) = (4, 3), whereas RESEARCH_NOTE.pdf proves Theorem 1.1 for all k, d in N (as well as Corollary 1.2 and Proposition 1.3). (2) Rather than formalizing Ananyan-Hochster (2020), Oliveira-Sengupta (2024), and Garg-Oliveira-Sengupta (2025) from scratch, the Lean formalization states AH20Theorem, OS24Theorem, and GOSTheorem as explicit theorem hypotheses. (3) In Theorem 6.5 (disjoint-block non-primality) for 2 <= d <= 3, Lean avoids general Busé-Chèze-Najib Noether forms and proves an explicit specialization bound cIB(d) = 20 d^2 via elementary quadratic 3x3 symmetric minors, cubic hyperplane Bertini (CubicBertini.lean), and Ruppert 8x8 Euler-reduced ternary cubic minors (CubicIrred.lean, CubicSpec.lean); similarly, Lemma 5.1 (DisjointCollapse.lean) is proved directly from AH20Theorem without external Jacobian-criterion machinery."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "Depth4RankBound"
+  statements:
+    - source: "Constant Algebraic Rank Bounds for Simple Minimal Σ^kΠΣΠ^d Identities in Characteristic Zero"
+      lean: "Depth4RankBound.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."

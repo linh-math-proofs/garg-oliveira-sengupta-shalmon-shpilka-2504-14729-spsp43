@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,
+  pdftitle={Overview: Constant Algebraic Rank Bounds for Simple Minimal Sigma-k Pi Sigma Pi-d Identities in Characteristic Zero},
+  pdfauthor={Linh V. H. Le}
+]{hyperref}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\N}{\mathbb{N}}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\psdist}{ps-dist}
+\DeclareMathOperator{\BS}{BS}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\emergencystretch=1.5em
+
+\begin{document}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+
+{\raggedright\large\bfseries Rank Bounds for Simple Minimal $\Sigma^k\Pi\Sigma\Pi^d$ Identities in Characteristic Zero\par}
+\vspace{1pt}
+{\small\emph{Specialist Overview} \quad---\quad Linh V.\ H.\ Le \quad (companion to \emph{Research Note}; \texttt{arXiv:2504.14729} \& CCC 2026)\par}
+
+\vspace{2pt}
+\hrule
+\vspace{3pt}
+
+\textbf{Sharpest Result.}
+We settle the qualitative characteristic-zero case of Beecken--Mittmann--Saxena (2013, Conj.~28), resolving the open problem of Garg--Oliveira--Sengupta (FOCS 2025) and Garg--Oliveira--Sengupta--Shalmon--Shpilka (CCC 2026): there exists $R\colon \N\times\N \to \N$ such that over every characteristic-zero field $\K$ and in any number of variables, every simple minimal $\Sigma^k\Pi\Sigma\Pi^d$ identity $\sum_{i=1}^k \prod_{j=1}^{m_i} P_{i,j} \equiv 0$ ($\deg P_{i,j} \le d$) satisfies
+\[
+  \trdeg_{\K}\{P_{i,j}\} \le R(k,d) \qquad\text{and}\qquad \dim_{\K}\Span_{\K}\{P_{i,j}\} \le \tbinom{R(k,d)+d}{d},
+\]
+yielding deterministic $\mathrm{poly}(n,s)$-time black-box PIT for fixed $(k,d)$ (Cor.~1.2; $R(4,3) < \infty$). Conversely, elementary constant-sparsity families refute Gupta's colored radical Sylvester--Gallai conjectures (Conjs.~1, 30--32, \S6) at $c=1$ outside $d=1$ and $(3,2)$, including mixed degrees $\le d$ at $k=3, d\ge 3$ (refuting the abstract FOCS 2025 degree-$\le d$ Edelstein--Kelly theorem) and all triples $1 \le d_1 \le d_2$, $d_3 \ge d_1+d_2+1$ at $k=3$ (Prop.~1.3).
+
+\textbf{The Prior Barrier.}
+Prior work resolved $d=1$, $(3,2)$, $k=3$, and $d=2$, stopping at $(k,d)=(4,3)$, where shared factors ($k \ge 4$) and low-strength non-linear collapses ($d \ge 3$) interact. Since radical incidence alone cannot bound rank (Prop.~1.3), our lexicographic induction on $(d,k)$ from $k=2$ preserves $\sum_{i=1}^k T_i = 0$ across graded quotients inside Ananyan--Hochster strong quotient rings $R = S/(U)$.
+
+\vspace{1pt}
+{\centering
+\begin{tikzpicture}[
+  xscale=1.0, yscale=0.76,
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=2.2pt, fill=blue!5},
+  win/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=2.2pt, fill=green!8},
+  contra/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=2.2pt, fill=red!7},
+  arr/.style={-{Stealth[length=4pt]}, semithick}
+]
+  \node[box, anchor=west] (T) at (0,0) {\textbf{Target $\mathcal{T}(k,d)$} in $R=S/(U)$\\Lex on $(d,k)$ from $k=2$};
+  \node[box, anchor=west] (O) at (4.5,0) {\textbf{Outer Dichotomy (Thm.\ 4.1)}\\Priority core $V^{\mathrm{core}}$ + $\psdist_d$ cover};
+  \draw[arr] (T.east) -- (O.west);
+
+  \node[win, anchor=west] (O1) at (10.3, 0.90) {(1) Low pair $\to$ merge $\mathcal{T}(k{-}1,d)$};
+  \node[contra, anchor=west] (O2) at (10.3, 0.0) {(2) Isolated $H$: $R/(H)\Rightarrow\!\Leftarrow \mathcal{T}(|J|,d)$};
+  \node[box, anchor=west] (O3) at (10.3, -0.90) {(3) $\psdist_d < s^*$: $d{=}1$ done; else $\BS$};
+  \draw[arr] (O.east) -- ++(0.35,0) |- (O1.west);
+  \draw[arr] (O.east) -- (O2.west);
+  \draw[arr] (O.east) -- ++(0.35,0) |- (O3.west);
+
+  \node[box, anchor=west] (D) at (0,-3.05) {\textbf{Lex Descent (Prop.\ 5.2)}\\Rounds $t < T_{\max}$ in $R_{\le d-1}$};
+  \draw[arr] (O3.south) -- ++(0,-0.30) -| (D.north);
+
+  \node[win, anchor=west] (BA) at (4.5,-2.22) {\textbf{Branch A:} $B(Y^*,C)=\emptyset \to \mathcal{T}(k,d{-}1)$};
+  \node[box, anchor=west] (F) at (4.5,-3.55) {\textbf{Frozen Output (Prop.\ 5.2)}\\$Y^* \oplus \bigoplus_{s=1}^\beta X_s$, anchors $H_s$};
+  \draw[arr] (D.east) -- ++(0.35,0) |- (BA.west);
+  \draw[arr] (D.east) -- ++(0.35,0) |- (F.west);
+
+  \node[win, anchor=west] (BB) at (10.3,-2.85) {\textbf{Branch B:} Low pair $\to \mathcal{T}(k{-}1,d)$};
+  \node[contra, anchor=west] (BC) at (10.3,-4.18) {\textbf{Branch C in $R'_\theta$ (Thm.\ 6.6)}\\Case A (deg $d$): Lem.\ 5.1 + Thm.\ 6.5\\Case B (deg ${<}d$): Lem.\ 2.6 + Thm.\ 6.5\\Joint $(\theta_*, s_*, \gamma_*)\Rightarrow\!\Leftarrow \mathcal{T}(|J|,d)$};
+  \draw[arr] (F.east) -- ++(0.35,0) |- (BB.west);
+  \draw[arr] (F.east) -- ++(0.35,0) |- (BC.west);
+\end{tikzpicture}\par}
+\vspace{1pt}
+
+\textbf{Key New Mechanisms.}\par\vspace{1pt}
+{\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{7.6cm} @{}}
+\toprule
+\textbf{Component} & \textbf{Core Statement} & \textbf{Mechanism / Forcing Idea} \\
+\midrule
+\textbf{Outer Reduction}\newline (Lem.\ 2.1, Prop.\ 3.2, Thms.\ 4.1--4.2) & All-lift hulls with lex descent; 2-step $\psdist_d$ cover; single outer reduction ($d\ge 1, k\ge 3$). & K\"onig's lemma yields $(C_{G,\mu}, h_{G,\mu})$; priority core + fractional SG closes $d=1$ and reduces $d\ge 2$ to $\BS(k,d)$. \\
+\textbf{Frozen Blocks}\newline (Lem.\ 5.1, Prop.\ 5.2, Lem.\ 6.2) & Halts in $<T_{\max}$ rounds with $Y^* \oplus \bigoplus_{s=1}^\beta X_s$ and anchors $\widetilde{H}_s \in \K[z_1,\psi(X_s)]_d\setminus(z_1)$. & Failed extension drops $\tau_{\max}(t)$; $2G$-buffer transfers all-lift strength across $\psi_{Y^*,\theta}$; Jacobian bound rules out $s_1$-collapses on $>2s_1$ blocks. \\
+\textbf{Non-Primality}\newline (Lem.\ 6.4, Thm.\ 6.5) & Irreducible $P \in A[y]_m \setminus A_m$ ($1 \le m \le d$) fails primality on $\le C^*_{\mathrm{IB}}(d)=\tfrac{1}{2}(d{-}1)(d{+}1)(d{+}2)$ anchors. & B\'ezout bounds height-$2$ coeff.\ primes by $d(d{-}1)$; $\bigcap \overline{F_r}(X_r)=K$ forces geom.\ irred.\ outside $\le d{-}1$ blocks; Noether forms bound splits. \\
+\textbf{Factorial Closure}\newline (Lem.\ 2.6, Thms.\ 6.1, 6.6) & Unconditional factorially closed $A_{\mathcal{F}} \subseteq R'_\theta$; unified dichotomy across deg $d$ and deg $<d$. & Regularizing $U'_\theta + \widetilde{W}$ over $0$ in $S[z_1]$ traps deg-$d$ factors in $A_{\mathcal{F}}$ (Case~B); Case~A shifts mod $\widetilde{H}_s$; joint $(\theta_*, s_*, \gamma_*)\Rightarrow\!\Leftarrow \mathcal{T}(|J|,d)$. \\
+\bottomrule
+\end{tabular}\par}
+\vspace{1pt}
+
+\textbf{Trust Boundary.}
+The Research Note proves Theorem~1.1 (all $k,d \in \N$), Corollary~1.2, and Proposition~1.3 analytically from published results ([AH20], [OS24], [GOS25a] SoCG/ECCC TR25-037, [DGOS18], [BCN11], [Mat89], [Eis95], [Ful98], [BMS13]). The archived Lean formalization (22 sorry-free modules, standard axioms only) verifies Theorem~3.1 ($1 \le d \le 3, k \ge 2$) and Theorem~1.1 at $(4,3)$ conditional on explicit packages for [AH20], [OS24], and [GOS25a, GOS25b] (elementary quadratic/cubic bounds at $d \le 3$); $R(k,d)$ is Stillman tower-type.
+
+\end{document}
