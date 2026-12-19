@@ -9,14 +9,14 @@
 ---
 ## Abstract
 
-We resolve the open problem posed in the conclusion of Garg, Oliveira, and Sengupta (FOCS 2025) and the open-questions discussion of Garg, Oliveira, Sengupta, Shalmon, and Shpilka (CCC 2026), settling the qualitative characteristic-zero case of Conjecture~28 of Beecken, Mittmann, and Saxena (2013): there exists a function $R\colon \N\times\N \to \N$ such that over every field $\K$ of characteristic zero and in any number of variables, every simple and minimal depth-4 identity $\Phi = \sum_{i=1}^k \prod_{j=1}^{m_i} P_{i,j} \equiv 0$ with $\deg P_{i,j} \le d$ satisfies $\trdeg_{\K}\{P_{i,j}\} \le R(k,d)$ and $\dim_{\K}\Span_{\K}\{P_{i,j}\} \le \binom{R(k,d)+d}{d}$. In particular $R(4,3) < \infty$, and combined with the hitting-set theorem of Beecken, Mittmann, and Saxena this yields deterministic polynomial-time black-box polynomial identity testing for $\Sigma^k\Pi\Sigma\Pi^d$ circuits for every fixed $(k,d)$ in characteristic zero.
+We prove that there exists $R\colon \N \times \N \to \N$ such that over every field $\K$ of characteristic zero and in any number of variables, every simple minimal $\Sigma^k\Pi\Sigma\Pi^d$ identity $\sum_{i=1}^k \prod_{j=1}^{m_i} P_{i,j} \equiv 0$ ($\deg P_{i,j} \le d$) satisfies $\trdeg_{\K}\{P_{i,j}\} \le R(k,d)$ and $\dim_{\K}\Span_{\K}\{P_{i,j}\} \le \binom{R(k,d)+d}{d}$. This resolves the open problem of Garg, Oliveira, and Sengupta (FOCS 2025) and Garg, Oliveira, Sengupta, Shalmon, and Shpilka (CCC 2026), settles the qualitative characteristic-zero case of Conjecture~28 of Beecken, Mittmann, and Saxena (2013) (including $R(4,3) < \infty$), and gives deterministic polynomial-time black-box polynomial identity testing for fixed $(k,d)$. Conversely, constant-sparsity families refute Gupta's colored radical Sylvester--Gallai conjectures at $c=1$ outside $d=1$ and $(3,2)$, including mixed degrees $\le d$ at $k=3$ and $d\ge 3$. Our proof uses lexicographic induction on $(d,k)$ inside Ananyan--Hochster strong quotient rings, combining a priority-core reduction, a terminating disjoint-block construction, bounded-dimension factorial closure, and a unified cubic non-primality bound.
 
-Conversely, we give elementary constant-sparsity infinite families refuting Gupta's colored radical Sylvester--Gallai conjectures (ECCC TR14-130, Conjectures~1, 30, 31, 32, and Section~6) even at $c=1$, across every $(k,d)$ outside $d=1$ and $(k,d)=(3,2)$---including mixed degrees $\le d$ at $k=3, d\ge 3$ (refuting the abstract degree-$\le d$ non-linear Edelstein--Kelly theorem as stated in FOCS 2025) and all exact-degree triples $1 \le d_1 \le d_2$, $d_3 \ge d_1 + d_2 + 1$ at $k=3$. Our proof of the rank bound proceeds by self-contained lexicographic induction on $(d,k)$ from $k=2$ inside Ananyan--Hochster strong quotient rings, combining an outer priority-core and pseudo-distance reduction with a terminating disjoint-block construction, bounded-dimension factorial closure, and a unified disjoint-block non-primality bound $C^*_{\mathrm{IB}}(d) = \tfrac{1}{2}(d-1)(d+1)(d+2)$ across all degrees $1 \le m \le d$.
+\setcounter{tocdepth}{1}
 
 ## Main theorem, counterexamples, and reduction to \texorpdfstring{$\C$
 {C}}
 
-A central structural program in algebraic complexity theory seeks constant rank bounds for simple minimal identities computed by bounded top- and bottom-fan-in depth-4 algebraic circuits, known as $\Sigma^k\Pi\Sigma\Pi^d$ circuits. Beecken, Mittmann, and Saxena~\cite[Theorem~2 and Conjecture~28]{BMS13} showed that a transcendence-degree bound depending only on $(k,d)$ yields deterministic polynomial-time black-box polynomial identity testing (PIT) for $\Sigma^k\Pi\Sigma\Pi^d$ circuits. Over fields of characteristic zero, prior work settled the linear case $d=1$ for all $k$ via linear Sylvester--Gallai theorems~\cite{DS07,KS09,SS13}, the case $(k,d)=(3,2)$~\cite{PS21}, the three-gate case $k=3$ for arbitrary $d$~\cite{GOS25b} (via an abstract non-linear Edelstein--Kelly theorem whose mixed-degree formulation fails for $d\ge 3$; see Proposition~(prop:rsg-counterexample)(b)), and the quadratic case $d=2$ for arbitrary $k$~\cite{GOSSS26}. Both~\cite[Section~8]{GOS25b} and~\cite[Section~1.3]{GOSSS26} (Section~1.3.4 in the CCC~2026 version) highlighted as their main open problem a full resolution of~\cite[Conjecture~28]{BMS13}: proving algebraic rank bounds for simple minimal $\Sigma^k\Pi\Sigma\Pi^d$ identities depending only on $k$ and $d$, with $(k,d)=(4,3)$ as the first open frontier.
+A central structural program in algebraic complexity theory seeks constant rank bounds for simple minimal identities computed by bounded top- and bottom-fan-in depth-4 algebraic circuits, known as $\Sigma^k\Pi\Sigma\Pi^d$ circuits. Beecken, Mittmann, and Saxena~\cite[Theorem~2 and Conjecture~28]{BMS13} showed that a transcendence-degree bound depending only on $(k,d)$ yields deterministic polynomial-time black-box polynomial identity testing (PIT) for $\Sigma^k\Pi\Sigma\Pi^d$ circuits. Over fields of characteristic zero, prior work settled the linear case $d=1$ for all $k$ via linear Sylvester--Gallai theorems of Dvir and Shpilka~\cite{DS07}, Kayal and Saraf~\cite{KS09}, and Saxena and Seshadhri~\cite{SS13}; the case $(k,d)=(3,2)$ by Peleg and Shpilka~\cite{PS21}; the three-gate case $k=3$ for arbitrary $d$ by Garg, Oliveira, and Sengupta~\cite{GOS25b} (via an abstract non-linear Edelstein--Kelly theorem whose mixed-degree formulation fails for $d\ge 3$; see Proposition~(prop:rsg-counterexample)(b)); and the quadratic case $d=2$ for arbitrary $k$ by Garg, Oliveira, Sengupta, Shalmon, and Shpilka~\cite{GOSSS26}. Both Garg, Oliveira, and Sengupta~\cite[Section~8]{GOS25b} and Garg, Oliveira, Sengupta, Shalmon, and Shpilka~\cite[Section~1.3]{GOSSS26} (Section~1.3.4 in the CCC~2026 version) highlighted as their main open problem a full resolution of~\cite[Conjecture~28]{BMS13}: proving algebraic rank bounds for simple minimal $\Sigma^k\Pi\Sigma\Pi^d$ identities depending only on $k$ and $d$, with $(k,d)=(4,3)$ as the first open frontier.
 
 We resolve this problem unconditionally for all $k$ and $d$ over every field of characteristic zero, and simultaneously establish sharp counterexamples to the purely radical-incidence Sylvester--Gallai approach of Gupta~\cite{Gup14}.
 
@@ -33,13 +33,13 @@ where each multiplication gate $T_i = \prod_{j=1}^{m_i} P_{i,j}$ ($m_i \ge 0$, w
 
 **Theorem (Rank bound depending only on $k$ and $d$).** 
 There exists a function $R\colon \N \times \N \to \N$, independent of the characteristic-zero field $\K$ and the number of variables $n$, such that for every field $\K$ with $\chark(\K)=0$, every integer $n \ge 1$, and every simple and minimal $\Sigma^k\Pi\Sigma\Pi^d$ identity $\Phi(x_1,\dots,x_n) = \sum_{i=1}^k \prod_{j=1}^{m_i} P_{i,j} \equiv 0$ over $\K[x_1,\dots,x_n]$ with $\deg(P_{i,j}) \le d$,
-\[
+\begin{equation}
   \trdeg_{\K}\{P_{i,j}\} \le R(k,d) \qquad\text{and}\qquad \dim_{\K}\Span_{\K}\{P_{i,j}\} \le \binom{R(k,d)+d}{d}.
-\]
+\end{equation}
 In particular, $R(4,3) < \infty$.
 
 \begin{remark*}
-Theorem~(thm:main) settles the qualitative characteristic-zero case of~\cite[Conjecture~28]{BMS13} (Conjecture~20 in `arXiv:1102.2789`), in the form posed in~\cite{GOS25b} and~\cite{GOSSS26}, by self-contained induction from $k=2$ without importing the $k=3$ or $d=2$ cases. In characteristic zero,~\cite{BMS13} asks further for a bound polynomial in $kd$, whereas $R(k,d)$ here is primitive-recursive of Stillman tower type; in positive characteristic, dependence on the product fan-in $s$ is unavoidable (Section~5.1 of `arXiv:1102.2789`). Conversely, Proposition~(prop:rsg-counterexample) disproves Gupta's colored radical Sylvester--Gallai conjectures~\cite[Conjectures~1, 30, 31, 32, and Section~6]{Gup14} across every $(k,d)$ outside $d=1$ and $(k,d)=(3,2)$. In particular, Proposition~(prop:rsg-counterexample)(b) at $k=3, d\ge 3$ is a $3$-sparse $d$-Edelstein--Kelly configuration under~\cite[Definition~1.2]{GOS25b} (and, after adjoining a fresh variable $z$, under~\cite[Definition~3.5]{GOS25b} over $U=0$) of unbounded span, showing that~\cite[Conjecture~1.3, Theorem~1.4, and Theorem~1.7]{GOS25b} fail as stated for mixed degrees $\le d$, while the circuit-level $k=3$ rank bound~\cite[Corollary~1.5]{GOS25b} holds unconditionally by Theorem~(thm:main).
+Theorem~(thm:main) settles the qualitative characteristic-zero case of~\cite[Conjecture~28]{BMS13} (Conjecture~20 in `arXiv:1102.2789`), in the form posed in~\cite{GOS25b} and~\cite{GOSSS26}, by self-contained induction from $k=2$ without importing the $k=3$ or $d=2$ cases. In characteristic zero, Beecken, Mittmann, and Saxena~\cite{BMS13} ask further for a bound polynomial in $kd$, whereas $R(k,d)$ here is primitive-recursive of Stillman tower type; in positive characteristic, dependence on the product fan-in $s$ is unavoidable (Section~5.1 of `arXiv:1102.2789`). Conversely, Proposition~(prop:rsg-counterexample) disproves Gupta's colored radical Sylvester--Gallai conjectures~\cite[Conjectures~1, 30, 31, 32, and Section~6]{Gup14} across every $(k,d)$ outside $d=1$ and $(k,d)=(3,2)$. In particular, Proposition~(prop:rsg-counterexample)(b) at $k=3, d\ge 3$ is a $3$-sparse $d$-Edelstein--Kelly configuration under~\cite[Definition~1.2]{GOS25b} (and, after adjoining a fresh variable $z$, under~\cite[Definition~3.5]{GOS25b} over $U=0$) of unbounded span, showing that~\cite[Conjecture~1.3, Theorem~1.4, and Theorem~1.7]{GOS25b} fail as stated for mixed degrees $\le d$, while the circuit-level $k=3$ rank bound~\cite[Corollary~1.5]{GOS25b} holds unconditionally by Theorem~(thm:main).
 
 A companion computer-checked Lean formalization (archived at the DOI in the closing note) verifies Theorem~(thm:main-quot) for all $1 \le d \le 3$ and $k \ge 2$, and hence Theorem~(thm:main) at the first open frontier $(k,d)=(4,3)$, taking the published prerequisite packages of~\cite{AH20}, \cite{OS24}, and~\cite{GOS25a,GOS25b} as explicit hypotheses and replacing general Noether forms at $d \le 3$ by elementary quadratic and cubic specialization bounds. The extension to arbitrary $d \ge 4$, Corollary~(cor:pit), and Proposition~(prop:rsg-counterexample) are proved analytically below.
 \end{remark*}
@@ -59,7 +59,7 @@ Before outlining the proof of Theorem~(thm:main), we exhibit the structural obst
 **Proposition (Counterexamples to colored radical Sylvester--Gallai).** 
 Let $\K$ be a field of characteristic zero and let $N \ge 1$ be an integer.
 
-- [(a)] \textup{(Equi-degree $d$ for all $k \ge 4$ and $d \ge 2$.)} In $\K[a,b,w,x_1,\dots,x_N]$, define $k$ finite sets of $3$-sparse homogeneous forms of exact degree $d$ by
+- \textup{(Equi-degree $d$ for all $k \ge 4$ and $d \ge 2$.)} In $\K[a,b,w,x_1,\dots,x_N]$, define $k$ finite sets of $3$-sparse homogeneous forms of exact degree $d$ by
 \begin{align*}
   \cF_j &= \bigl\{Q_j = a^d + b^{d-1} w + j b^d\bigr\} \quad (1 \le j \le k-1), \\
   \cF_k &= \bigl\{C_i = a^d + b^{d-1} x_i : 1 \le i \le N\bigr\}.
@@ -69,7 +69,7 @@ All $N+k-1$ forms in $\bigsqcup_{j=1}^k \cF_j$ are irreducible over $\overline{\
   \trdeg_{\K}\Bigl(\bigcup_{j=1}^k \cF_j\Bigr) = \dim_{\K}\Span_{\K}\Bigl(\bigcup_{j=1}^k \cF_j\Bigr) = N+2.
 \]
 
-- [(b)] \textup{(Mixed degrees $\le d$ for all $k \ge 3$ and $d \ge 3$.)} In $\K[a_1,\dots,a_{k-1},x_1,\dots,x_N]$, define $k$ finite sets of $k$-sparse homogeneous forms of degree at most $d$ by
+- \textup{(Mixed degrees $\le d$ for all $k \ge 3$ and $d \ge 3$.)} In $\K[a_1,\dots,a_{k-1},x_1,\dots,x_N]$, define $k$ finite sets of $k$-sparse homogeneous forms of degree at most $d$ by
 \[
   \cF_j = \{a_j\} \;\; (1 \le j \le k-1),
   \qquad
@@ -80,7 +80,7 @@ All $N+k-1$ forms are irreducible over $\overline{\K}$ and pairwise non-associat
   \trdeg_{\K}\Bigl(\bigcup_{j=1}^k \cF_j\Bigr) = \dim_{\K}\Span_{\K}\Bigl(\bigcup_{j=1}^k \cF_j\Bigr) = N+k-1.
 \]
 
-- [(c)] \textup{(Exact degrees $(d_1,d_2,d_3)$ at $k=3$ for all $1 \le d_1 \le d_2$ and $d_3 \ge d_1+d_2+1$.)} In $\K[a,b,w,x_1,\dots,x_N]$, set $e_0 = d_3 - d_1 - d_2 - 1 \ge 0$ and define three finite sets of $8$-sparse homogeneous forms of exact degrees $d_1, d_2, d_3$ by
+- \textup{(Exact degrees $(d_1,d_2,d_3)$ at $k=3$ for all $1 \le d_1 \le d_2$ and $d_3 \ge d_1+d_2+1$.)} In $\K[a,b,w,x_1,\dots,x_N]$, set $e_0 = d_3 - d_1 - d_2 - 1 \ge 0$ and define three finite sets of $8$-sparse homogeneous forms of exact degrees $d_1, d_2, d_3$ by
 \begin{align*}
   \cF_1 &= \bigl\{P = a^{d_1} + b w^{d_1-1}\bigr\},
   \qquad
@@ -103,7 +103,9 @@ Any ideal $I = (P^{(1)},\dots,P^{(k-1)})$ chosen from $k-1 \ge 3$ distinct sets 
 \]
 Therefore $y_0,\dots,y_{N+1}$ are algebraically (hence linearly) independent over $\K$, giving $\trdeg_{\K} = \dim_{\K}\Span_{\K} = N+2$.
 
-For~(b), each $a_j$ is linear. Since $d-2 \ge 1$ and $k-1 \ge 2$, each $C_i = (a_1^{d-2} a_2) x_i + \sum_{r=1}^{k-1} a_r^d$ is homogeneous of degree $d$ and linear in $x_i$ with coprime coefficients $\gcd_{\overline{\K}[a]}(a_1^{d-2} a_2,\, \sum_{r=1}^{k-1} a_r^d) = 1$, hence irreducible over $\overline{\K}$, and all $N+k-1$ forms are pairwise non-associate. Omitting $\cF_k$ yields $(a_1,\dots,a_{k-1}) \ni C_i$. Omitting $\cF_j$ ($1 \le j \le k-1$) yields $I = (\{a_r : r \in [k-1]\setminus\{j\}\},\, C_i)$, which contains $a_1$ or $a_2$ because $k-1 \ge 2$; hence $a_j^d \equiv C_i \equiv 0 \pmod{I}$ and $a_j \in \sqrt{I}$. (At $k=3$, adjoining a fresh variable $z$ satisfies $z \prod_{i=1}^N C_i \in (a_1,a_2)$ and $z a_{3-j} \in \sqrt{(a_j, C_i)}$ for~\cite[Definition~3.5]{GOS25b} over $U=0$.) The Jacobian determinant
+For~(b), each $a_j$ is linear. Since $d-2 \ge 1$ and $k-1 \ge 2$, each $C_i = (a_1^{d-2} a_2) x_i + \sum_{r=1}^{k-1} a_r^d$ is homogeneous of degree $d$ and linear in $x_i$ with coprime coefficients in $\overline{\K}[a_1,\dots,a_{k-1}]$ (as $\gcd(a_1^{d-2} a_2,\allowbreak \sum_{r=1}^{k-1} a_r^d) = 1$). Hence all $N+k-1$ forms are irreducible over $\overline{\K}$ and pairwise non-associate.
+
+For radical membership in~(b), omitting $\cF_k$ yields $(a_1,\dots,a_{k-1}) \ni C_i$, while omitting $\cF_j$ ($1 \le j \le k-1$) yields $I = (\{a_r : r \in [k-1]\setminus\{j\}\},\, C_i)$, which contains $a_1$ or $a_2$ because $k-1 \ge 2$; hence $a_j^d \equiv C_i \equiv 0 \pmod{I}$ and $a_j \in \sqrt{I}$. (At $k=3$, adjoining a fresh variable $z$ satisfies $z \prod_{i=1}^N C_i \in (a_1,a_2)$ and $z a_{3-j} \in \sqrt{(a_j, C_i)}$ for~\cite[Definition~3.5]{GOS25b} over $U=0$.) The Jacobian determinant
 \[
   \det \frac{\partial(a_1,\dots,a_{k-1},C_1,\dots,C_N)}{\partial(a_1,\dots,a_{k-1},x_1,\dots,x_N)} = (a_1^{d-2} a_2)^N \neq 0
 \]
@@ -178,13 +180,13 @@ Let $\Phi = \sum_{i=1}^k \prod_{j=1}^{m_i} P_{i,j} \equiv 0$ be a simple minimal
 
 For polynomials over $K_0$ and any field extension $L \supseteq K_0$, four properties are preserved between $K_0$ and $L$:
 
-- [(i)] vanishing of every sub-sum $\sum_{i \in S} T_i$;
+- vanishing of every sub-sum $\sum_{i \in S} T_i$;
 
-- [(ii)] linear span dimension, $\dim_L\Span_L\{P_{i,j}\} = \dim_{K_0}\Span_{K_0}\{P_{i,j}\}$, because $L[x] = L \otimes_{K_0} K_0[x]$;
+- linear span dimension, $\dim_L\Span_L\{P_{i,j}\} = \dim_{K_0}\Span_{K_0}\{P_{i,j}\}$, because $L[x] = L \otimes_{K_0} K_0[x]$;
 
-- [(iii)] transcendence degree, $\trdeg_L\{P_{i,j}\} = \trdeg_{K_0}\{P_{i,j}\}$, because in characteristic zero both equal the rank of the Jacobian matrix $(\partial P_{i,j}/\partial x_l)$ over $K_0(x)$ and $L(x)$;
+- transcendence degree, $\trdeg_L\{P_{i,j}\} = \trdeg_{K_0}\{P_{i,j}\}$, because in characteristic zero both equal the rank of the Jacobian matrix $(\partial P_{i,j}/\partial x_l)$ over $K_0(x)$ and $L(x)$;
 
-- [(iv)] simplicity: $\gcd_{K_0[x]}(T_1,\dots,T_k) = 1$ if and only if $\gcd_{L[x]}(T_1,\dots,T_k) = 1$.
+- simplicity: $\gcd_{K_0[x]}(T_1,\dots,T_k) = 1$ if and only if $\gcd_{L[x]}(T_1,\dots,T_k) = 1$.
 
 Indeed, for~(iv), a nonconstant common divisor over $K_0$ remains one over $L$. Conversely, if $\gcd_{K_0[x]}(T_1,\dots,T_k) = 1$, then for each variable $x_l$ Gauss's lemma implies that $T_1,\dots,T_k$ have no common factor of positive $x_l$-degree in the principal ideal domain $K_0(x_{\neq l})[x_l]$. Clearing denominators in a B\'ezout identity yields $\sum_{i=1}^k a_{i,l} T_i = c_l \in K_0[x_{\neq l}]\setminus\{0\}$, which forces any common divisor in $L[x]$ to have $x_l$-degree $0$ for every $l$ and hence to be constant.
 
@@ -216,19 +218,19 @@ For~(1), $\Phi^{\hom}(x,z) = z^D \Phi(x_1/z,\dots,x_n/z)$ vanishes identically. 
 For~(2), let $B_1,\dots,B_m$ ($m \le L$) be a basis of $\Span_{\C}\cI(\Phi^{\hom})$ and put $b_u(x) = B_u(x,1)$. Every $P_{i,j}^{\hom}(x,z)$ is a scalar times a product of at most $d$ forms in $\Span_{\C}\{B_1,\dots,B_m\}$. Setting $z=1$ places every $P_{i,j}(x)$ in the span of degree-$\le d$ monomials in $b_1,\dots,b_m$, a space of dimension at most $\binom{m+d}{d} \le \binom{L+d}{d}$, so that $\trdeg_{\C}\{P_{i,j}\} \le \trdeg_{\C}\{b_1,\dots,b_m\} \le m \le L$.
 
 Throughout the paper, let $R = \bigoplus_{m \ge 0} R_m$ be a positively graded unique factorization domain (UFD) with $R_0 = \C$ (so $R^\times = \C^*$, and every divisor of a nonzero homogeneous form is homogeneous of no larger degree). A *homogeneous $\Sigma^k\Pi\Sigma\Pi^d$ identity in $R$* is $C = \sum_{i=1}^k T_i = 0$ where each $T_i \in R\setminus\{0\}$ is a homogeneous product of forms of degree at most $d$; it is *simple* if $\gcd_R(T_1,\dots,T_k) = 1$ and *minimal* if no proper nonempty sub-sum vanishes (in a minimal identity all $T_i$ share one degree $D$, since each homogeneous component of $\sum_i T_i$ vanishes). Given nonzero homogeneous products $T_1,\dots,T_k \in R$ of forms of degree at most $d$, writing $C = (T_1,\dots,T_k)$, we fix a set $\cI(C) \subseteq R_{\le d}$ of pairwise non-associate representatives of all irreducible homogeneous factors of $T_1\cdots T_k$ (with $\cI(C) = \emptyset$ when all $\deg T_i = 0$). For an irreducible form $Q \in R$, we denote its multiplicity in $T_i$ by $\mult_R(Q, T_i) = \max\{e \ge 0 : Q^e \mid T_i\}$, and we define the *pairwise symmetric difference*
-\[
+\begin{equation}
   T_i \triangle T_j = \bigl\{Q \in \cI(C) : \mult_R(Q, T_i) \neq \mult_R(Q, T_j)\bigr\} \subseteq R_{\le d},
-\]
+\end{equation}
 defined up to association for any pair of nonzero homogeneous elements in a graded UFD. For any homogeneous identity $C' = \sum_{i=1}^r T'_i = 0$ ($T'_i \neq 0$) in a positively graded UFD $R'$ with $R'_0 = \C$, we put $\simc(C') = \sum_{i=1}^r (T'_i / G) = 0$ where $G = \gcd_{R'}(T'_1,\dots,T'_r)$.
 
 **Lemma (GCD simplification and multiplicity transfer).** 
 Let $R$ and $\overline{R}$ be positively graded UFDs with $R_0 = \overline{R}_0 = \C$.
 
-- [(a)] Let $T_1,\dots,T_r \in R\setminus\{0\}$ ($r \ge 2$) be homogeneous products of forms of degree at most $d$, set $G = \gcd_R(T_1,\dots,T_r)$, and put $\widetilde{T}_i = T_i/G$. Then each $\widetilde{T}_i$ is a nonzero homogeneous product of forms of degree at most $d$, $\gcd_R(\widetilde{T}_1,\dots,\widetilde{T}_r) = 1$, and $\sum_{i \in I} \widetilde{T}_i = 0$ if and only if $\sum_{i \in I} T_i = 0$ for every $I \subseteq [r]$. In particular, if $\sum_{i=1}^r T_i = 0$ is minimal, then $\simc(\sum_i T_i)$ is a simple minimal homogeneous $\Sigma^r\Pi\Sigma\Pi^d$ identity in $R$.
+- Let $T_1,\dots,T_r \in R\setminus\{0\}$ ($r \ge 2$) be homogeneous products of forms of degree at most $d$, set $G = \gcd_R(T_1,\dots,T_r)$, and put $\widetilde{T}_i = T_i/G$. Then each $\widetilde{T}_i$ is a nonzero homogeneous product of forms of degree at most $d$, $\gcd_R(\widetilde{T}_1,\dots,\widetilde{T}_r) = 1$, and $\sum_{i \in I} \widetilde{T}_i = 0$ if and only if $\sum_{i \in I} T_i = 0$ for every $I \subseteq [r]$. In particular, if $\sum_{i=1}^r T_i = 0$ is minimal, then $\simc(\sum_i T_i)$ is a simple minimal homogeneous $\Sigma^r\Pi\Sigma\Pi^d$ identity in $R$.
 
-- [(b)] In~\textup{(a)}, $\widetilde{T}_i \triangle \widetilde{T}_j = T_i \triangle T_j$ for all $1 \le i < j \le r$ (using the representatives of $\cI(T_1,\dots,T_r)$).
+- In~\textup{(a)}, the pairwise symmetric difference~(eq:sym-diff) satisfies $\widetilde{T}_i \triangle \widetilde{T}_j = T_i \triangle T_j$ for all $1 \le i < j \le r$ (using the representatives of $\cI(T_1,\dots,T_r)$).
 
-- [(c)] \textup{(Multiplicity transfer.)} Let $\Phi\colon R \to \overline{R}$ be a graded homomorphism and let $T_i, T_j \in R\setminus\{0\}$ be homogeneous with $\Phi(T_i), \Phi(T_j) \neq 0$. If $P \in T_i \triangle T_j$ and $Q \in \overline{R}$ is a homogeneous irreducible factor of $\Phi(P)$ such that $Q \nmid \Phi(F)$ for every $F \in (T_i \triangle T_j)\setminus\{P\}$, then $Q$ is associate to an element of $\Phi(T_i) \triangle \Phi(T_j)$.
+- \textup{(Multiplicity transfer.)} Let $\Phi\colon R \to \overline{R}$ be a graded homomorphism and let $T_i, T_j \in R\setminus\{0\}$ be homogeneous with $\Phi(T_i), \Phi(T_j) \neq 0$. If $P \in T_i \triangle T_j$ and $Q \in \overline{R}$ is a homogeneous irreducible factor of $\Phi(P)$ such that $Q \nmid \Phi(F)$ for every $F \in (T_i \triangle T_j)\setminus\{P\}$, then $Q$ is associate to an element of $\Phi(T_i) \triangle \Phi(T_j)$.
 
 **Proof.** 
 In~(a), every irreducible factor of $\widetilde{T}_i$ divides $T_i$ and hence divides one of its degree-$\le d$ factors, so it has degree at most $d$; simplicity holds by definition of $G$; and $\sum_{i \in I} T_i = G \sum_{i \in I} \widetilde{T}_i$ in the domain $R$. Part~(b) holds because subtracting $\mult_R(P,G) = \min_l \mult_R(P,T_l)$ preserves inequality between $\mult_R(P,T_i)$ and $\mult_R(P,T_j)$.
@@ -239,7 +241,7 @@ For~(c), write $T_i = c_i \prod_F F^{a_F}$ and $T_j = c_j \prod_F F^{b_F}$ ($c_i
   &= \sum_F (a_F - b_F) \mult_{\overline{R}}(Q,\Phi(F)) \\
   &= (a_P - b_P) \mult_{\overline{R}}(Q,\Phi(P)) \neq 0,
 \end{align*}
-because terms with $a_F = b_F$ vanish and terms with $F \in (T_i \triangle T_j)\setminus\{P\}$ have $\mult_{\overline{R}}(Q,\Phi(F)) = 0$.
+because all terms with $a_F = b_F$ vanish, while every $F \in (T_i \triangle T_j)\setminus\{P\}$ satisfies $\mult_{\overline{R}}(Q,\Phi(F)) = 0$.
 
 ## Strong quotient rings, regularization, and graded quotients
 
@@ -252,9 +254,9 @@ We recall the notions of collapse, Ananyan--Hochster strength, and lifted streng
 - A nonzero form $F \in R_m$ ($m \ge 2$) has a *$t$-collapse* if $F = \sum_{u=1}^t G_u H_u$ for homogeneous elements $G_u, H_u \in R$ with $1 \le \deg G_u \le m-1$ and $H_u$ zero or of degree $m - \deg G_u$ (equivalently, $F \in (G_1,\dots,G_t)$ for forms of degrees in $[1,m-1]$). Its *strength* $s_R(F)$ is the least $s \ge 0$ such that $F$ has an $(s+1)$-collapse; by convention, $s_R(\ell) = \infty$ for $\ell \in R_1\setminus\{0\}$ and $s_R(0) = -1$. For $V \subseteq R_m$, set $\smin_R(V) = \min_{F \in V\setminus\{0\}} s_R(F)$ (with $\smin_R(0) = \infty$).
 
 - Let $U = \bigoplus_{i=1}^e U_i \subseteq S_{\le e}$ be a graded subspace with dimension vector $\delta_U = (\dim U_1,\dots,\dim U_e) \in \N^e$ and total dimension $\|\delta_U\|_1 = \sum_{i=1}^e \delta_{U,i}$. Given $G = (G_1,\dots,G_e)\colon \N^e \to \N^e$, we call $U$ *$G$-strong* if $\smin_S(U_i) \ge G_i(\delta_U)$ for every $i \in [e]$. Let $A(\eta,i) \ge 1$ be the Ananyan--Hochster function of~\cite[Theorem~A]{AH20} (replaced by $\max_{1 \le \eta' \le \eta}\max(A(\eta',i),1)$ so $A(\eta,i) \ge 1$ is non-decreasing in $\eta$), and define $B\colon \N^e \to \N^e$ by
-\[
+\begin{equation}
   B_i(\delta) = A(3,i) + 3(\|\delta\|_1 - 1) \qquad (1 \le i \le e,\;\; B_i(\mathbf{0}) = A(3,i)).
-\]
+\end{equation}
 A function $G\colon \N^e \to \N^e$ is *ascending* if it is coordinatewise non-decreasing and satisfies $G \ge B$ pointwise. Write $e_1,\dots,e_e$ for the standard basis of $\N^e$, $\mathbf{1}_{<r} = \sum_{i=1}^{r-1} e_i$, $\mathbf{1}_{\le r} = \sum_{i=1}^r e_i$, $\mathbf{1} = \mathbf{1}_{\le e}$, $t_\mu(\delta) = \delta + \mu$ ($\mu \in \N^e$), and $t_m(\delta) = \delta + m\mathbf{1}$ ($m \in \N$). Vector inequalities and maxima are taken coordinatewise.
 
 - Let $\pi\colon S \to R = S/(U)$ be the quotient map. A *lift* of a graded subspace $V = \bigoplus_{i=1}^e V_i \subseteq R_{\le e}$ is a graded subspace $\widetilde{V} \subseteq S_{\le e}$ mapped isomorphically onto $V$ by $\pi$ (equivalently, the span of homogeneous lifts of any homogeneous basis of $V$). We call $V$ *$G$-lifted strong over $U$* if $U + \widetilde{V}$ is $G$-strong in $S$ for every lift $\widetilde{V}$ of $V$~\cite[Definition~5.12]{OS24}, \cite[Definition~4.8]{GOS25b}.
@@ -266,9 +268,9 @@ For $\nu \in \N^e$, we put $\tau(\nu) = (\nu_e,\dots,\nu_1)$, compared in the le
 **Lemma (Regularization).** 
 Let $G\colon \N^e \to \N^e$ be ascending and let $\mu \in \N^e$. There exist functions $C_{G,\mu}, h_{G,\mu}\colon \N^e \to \N^e$, depending only on $(e,G,\mu)$, such that:
 
-- [(a)] $C_{G,\mu}(\delta)$ and $h_{G,\mu}(\delta)$ are coordinatewise non-decreasing in $\delta$, $\mu$, and $G$, with $C_{G,\mu}(\delta) \ge \mu$ and $h_{G,\mu} \ge G$ (so $h_{G,\mu}$ is ascending).
+- $C_{G,\mu}(\delta)$ and $h_{G,\mu}(\delta)$ are coordinatewise non-decreasing in $\delta$, $\mu$, and $G$, with $C_{G,\mu}(\delta) \ge \mu$ and $h_{G,\mu} \ge G$ (so $h_{G,\mu}$ is ascending).
 
-- [(b)] Whenever $U \subseteq S_{\le e}$ is graded, $R = S/(U)$, $V \subseteq R_{\le e}$ is graded and $h_{G,\mu}$-lifted strong over $U$, and $X \subseteq R_{\le e}$ is graded with $\delta_X \le \mu$, there exists a graded subspace $X' \subseteq R_{\le e}$ such that:
+- Whenever $U \subseteq S_{\le e}$ is graded, $R = S/(U)$, $V \subseteq R_{\le e}$ is graded and $h_{G,\mu}$-lifted strong over $U$, and $X \subseteq R_{\le e}$ is graded with $\delta_X \le \mu$, there exists a graded subspace $X' \subseteq R_{\le e}$ such that:
 
 - $V \cap X' = 0$ and $V \oplus X'$ is $G$-lifted strong over $U$;
 
@@ -304,37 +306,37 @@ In particular, whenever $V \subseteq R_{\le e}$ is $h_{G,\mu}$-lifted strong ove
 ### Graded quotients, factorial closure, and prime extension
 
 Given $V \subseteq R_{\le e}$ with a fixed homogeneous basis $F_1,\dots,F_m$ (lifts $\widetilde{F}_j \in S_{\deg F_j}$, $\widetilde{V} = \Span\{\widetilde{F}_j\}$), a fresh degree-$1$ variable $y$, and $\alpha \in \K^m$, we define the ideal
-\[
+\begin{equation}
   I_{V,\alpha} = \bigl(F_1 - \alpha_1 y^{\deg F_1},\dots,F_m - \alpha_m y^{\deg F_m}\bigr) \subseteq R[y]
-\]
+\end{equation}
 and the *graded quotient* $\varphi_{V,\alpha}\colon R[y] \to R[y]/I_{V,\alpha} \cong S[y]/(U + I_{\widetilde{V},\alpha})$~\cite[Definition~6.1]{OS24}, where $U + I_{\widetilde{V},\alpha}$ also denotes $U \oplus \Span\{\widetilde{F}_j - \alpha_j y^{\deg F_j}\} \subseteq S[y]_{\le e}$. A property holds for *general* $\alpha$ in an irreducible Zariski-closed set $Z \subseteq \K^m$ (such as $\K^m$ or an irreducible hypersurface $Z(H)$) if it holds on a nonempty Zariski-open subset of $Z$. We fix the ascending strength threshold
 \[
   B^\sharp = h_{B,\, 2\cdot\mathbf{1}} \ge B;
 \]
 over any $B^\sharp$-lifted-strong subspace $V \subseteq R_{\le e}$, any one or two forms of $R$ of degrees in $[1,e]$ admit a $B$-hull.
 
-We record four standing properties of strong quotient rings and graded quotients ($U \subseteq S_{\le e}$ graded, $R = S/(U)$, $\varphi = \varphi_{V,\alpha}$):
+We record four standing properties of strong quotient rings and graded quotients~(eq:I-Valpha) ($U \subseteq S_{\le e}$ graded, $R = S/(U)$, $\varphi = \varphi_{V,\alpha}$):
 
-- [**(I1)**] \cite[Corollary~5.9]{OS24} (from~\cite[Theorem~A]{AH20}): For $\eta \ge 1$, if $\smin_S(U_i) \ge A(\eta,i) + 3(\|\delta_U\|_1 - 1)$ for every $i \in [e]$, then every sequence of linearly independent forms of $U$ is an $\cR_\eta$-sequence in $S$ (regular, with every prefix quotient regular in codimension $\eta$). For $\eta \ge 3$---in particular whenever $U$ is $B$-strong---$S/(U)$ is a positively graded Cohen--Macaulay (CM) UFD.
+- [**(I1)**] \cite[Corollary~5.9]{OS24} (from~\cite[Theorem~A]{AH20}): For $\eta \ge 1$, if $\smin_S(U_i) \ge A(\eta,i) + 3(\|\delta_U\|_1 - 1)$ for every $i \in [e]$, then every sequence of linearly independent forms of $U$ is an $\cR_\eta$-sequence in $S$ (regular, with every prefix quotient regular in codimension $\eta$). For $\eta \ge 3$---in particular whenever $U$ is $B$-strong in the sense of~(eq:B-def)---$S/(U)$ is a positively graded Cohen--Macaulay (CM) UFD.
 
 - [**(I2)**] \cite[Proposition~6.3 and Proposition~5.6(2)--(3)]{OS24}: If $V \subseteq R_{\le e}$ is $B$-lifted strong over $U$, then for every $\alpha \in \K^m$, $R[y]/I_{V,\alpha} \cong S[y]/(U + I_{\widetilde{V},\alpha})$ is a quotient of $S[y]$ by an $\cR_3$-sequence of forms, hence a positively graded CM UFD with units $\K^*$. Moreover, if $V$ is $G$-lifted strong over $U$ for any $G\colon \N^e \to \N^e$, then $U + I_{\widetilde{V},\alpha}$ has dimension vector $\delta_U + \delta_V$ and is $G$-strong in $S[y]$: setting $y=0$ maps its spanning forms to a basis of $U \oplus \widetilde{V}$ and never increases collapse length, so $s_{S[y]}(Q) \ge s_S(Q|_{y=0}) \ge G_i(\delta_U + \delta_V)$ for every nonzero degree-$i$ form $Q$ in it.
 
 - [**(I3)**] Let $V \subseteq R_{\le e}$ be $B$-lifted strong over $U$.
 
-- [(a)] \cite[Proposition~6.5(2)]{OS24}: If $F \in R\setminus\{0\}$, then $\varphi(F) \neq 0$ for general $\alpha$.
+- \cite[Proposition~6.5(2)]{OS24}: If $F \in R\setminus\{0\}$, then $\varphi(F) \neq 0$ for general $\alpha$.
 
-- [(b)] \cite[Proposition~6.5(3)]{OS24}: If $F \in R \setminus \K[V]$, then $\varphi(F) \notin \K[y]$ for general $\alpha$.
+- \cite[Proposition~6.5(3)]{OS24}: If $F \in R \setminus \K[V]$, then $\varphi(F) \notin \K[y]$ for general $\alpha$.
 
-- [(c)] For every $\alpha$, the variable $y$ is prime in $R[y]/I_{V,\alpha}$, since $I_{V,\alpha} + (y) = (V) + (y)$ makes $R[y]/(I_{V,\alpha} + (y)) \cong S/(U+\widetilde{V})$ a domain by~(I1) and $y \neq 0$ by~\cite[Proposition~6.5(1)]{OS24}. Consequently, any form $F \in R \setminus (V)R$ satisfies $\varphi(F) \bmod (y) = F \bmod (V) \neq 0$, so $\varphi(F) \neq 0$ and $y \nmid \varphi(F)$ for every $\alpha$.
+- For every $\alpha$, the variable $y$ is prime in $R[y]/I_{V,\alpha}$, since $I_{V,\alpha} + (y) = (V) + (y)$ makes $R[y]/(I_{V,\alpha} + (y)) \cong S/(U+\widetilde{V})$ a domain by~(I1) and $y \neq 0$ by~\cite[Proposition~6.5(1)]{OS24}. Consequently, any form $F \in R \setminus (V)R$ satisfies $\varphi(F) \bmod (y) = F \bmod (V) \neq 0$, so $\varphi(F) \neq 0$ and $y \nmid \varphi(F)$ for every $\alpha$.
 
-- [(d)] If $V$ is $B^\sharp$-lifted strong and $F \in R \setminus (V)R$ is a form of degree in $[1,e]$, then for general $\alpha$, $\varphi(F)$ is irreducible if $F$ is absolutely irreducible over $V$, and reducible otherwise (Lemma~(lem:abs-irred)(1)).
+- If $V$ is $B^\sharp$-lifted strong and $F \in R \setminus (V)R$ is a form of degree in $[1,e]$, then for general $\alpha$, $\varphi(F)$ is irreducible if $F$ is absolutely irreducible over $V$, and reducible otherwise (Lemma~(lem:abs-irred)(1)).
 
 - [**(I4)**] If $V \subseteq R_{\le e}$ is $B^\sharp$-lifted strong over $U$ and $F, F' \in R$ are forms of degrees in $[1,e]$ without common factor, then for general $\alpha$, $\varphi(F), \varphi(F') \neq 0$ and $\gcd(\varphi(F), \varphi(F')) = y^t$ for some $t \in \N$ (proved below after Lemma~(lem:prime-ext)).
 
 Let $V \subseteq R_{\le e}$ be $B^\sharp$-lifted strong over $U$ and let $F \in R \setminus (V)R$ be a form of degree in $[1,e]$. Taking a $B$-hull $W = V \oplus X$ of $F$ over $V$ with homogeneous bases $v$ of $V$ and $x$ of $X$, we have $F \in \K[W] = \K[v,x]$ (a polynomial ring by Lemma~(lem:freeness)(1)). We call $F$ *absolutely irreducible over $V$* if $F$ is irreducible in $\overline{\Frac(\K[v])}[x]$, and *absolutely reducible over $V$* otherwise; this is independent of $W$ by Lemma~(lem:abs-irred)(1). For $B^\sharp$-lifted-strong $Y \subseteq R_{\le d}$ and a homogeneous identity $C = \sum_{i=1}^k T_i = 0$ in $R$, we define the set of surviving degree-$d$ factors
-\[
+\begin{equation}
   B(Y,C) = \bigl\{F \in \cI(C) \cap R_d : F \notin (Y)R \text{ and } F \text{ is absolutely irreducible over } Y\bigr\}.
-\]
+\end{equation}
 
 **Lemma (Graded freeness and factorial closure).** 
 Let $S'$ be a standard-graded polynomial ring, let $U' \subseteq S'_{\le e}$ be $B$-strong, put $R' = S'/(U')$, and let $W' \subseteq V \subseteq R'_{\le e}$ be graded subspaces with $V$ being $B$-lifted strong over $U'$. Extend a homogeneous basis $w = (w_1,\dots,w_a)$ of $W'$ by $v = (v_1,\dots,v_b)$ to a homogeneous basis of $V$.
@@ -359,9 +361,9 @@ Graded freeness lets us lift dimension bounds from general quotients, both over 
 **Lemma (Evaluation lifting).** 
 Let $R' = S'/(U')$ where $U' \subseteq S'_{\le e}$ is $B$-strong, and let $V \subseteq R'_{\le e}$ be $B$-lifted strong over $U'$ of dimension $n = \dim V$, with homogeneous basis $v = (v_1,\dots,v_n)$ identifying $\K[V] = \K[T_1,\dots,T_n]$ ($\deg T_j = \deg v_j$).
 
-- [(i)] If $\cF \subseteq R'_{\le d}$ is a set of forms and $\dim\Span\varphi_{V,\alpha}(\cF) \le D$ for all $\alpha$ in a Zariski-dense subset of $\K^n$, then $\dim\Span\cF \le \binom{n+d}{d} D$.
+- If $\cF \subseteq R'_{\le d}$ is a set of forms and $\dim\Span\varphi_{V,\alpha}(\cF) \le D$ for all $\alpha$ in a Zariski-dense subset of $\K^n$, then $\dim\Span\cF \le \binom{n+d}{d} D$.
 
-- [(ii)] Assume $d \ge 2$ and $\widetilde{H} \in \K[V]_d$ is irreducible. For every finite-dimensional subspace $\cP \subseteq R'_{\le m}$ ($m \in \{d-1, d\}$) spanned by forms with $\cP \cap \K\widetilde{H} = 0$ (automatic if $m = d-1$ or $\cP \cap \K[V]_d = 0$), we have $\dim\varphi_{V,\gamma}(\cP) \ge (\dim\cP)/\binom{n+m}{m}$ for general $\gamma \in Z(\widetilde{H})$.
+- Assume $d \ge 2$ and $\widetilde{H} \in \K[V]_d$ is irreducible. For every finite-dimensional subspace $\cP \subseteq R'_{\le m}$ ($m \in \{d-1, d\}$) spanned by forms with $\cP \cap \K\widetilde{H} = 0$ (automatic if $m = d-1$ or $\cP \cap \K[V]_d = 0$), we have $\dim\varphi_{V,\gamma}(\cP) \ge (\dim\cP)/\binom{n+m}{m}$ for general $\gamma \in Z(\widetilde{H})$.
 
 **Proof.** 
 By Lemma~(lem:freeness)(1), $R' = \bigoplus_\iota \K[V] e_\iota$ with $e_0 = 1$ and $\deg e_\iota \ge 1$ for $\iota \neq 0$, whence $R'[y]/I_{V,\alpha} = \bigoplus_\iota \K[y]\,\bar{e}_\iota$. Any form $F = \sum_\iota Q_\iota(v) e_\iota \in R'_j$ ($j \le m$) has weighted-homogeneous coefficients $Q_\iota \in \K[V]_{j - \deg e_\iota}$ and maps to $\varphi_{V,\alpha}(F) = \sum_\iota Q_\iota(\alpha) y^{j - \deg e_\iota} \bar{e}_\iota$.
@@ -428,9 +430,9 @@ We now state the quotient-ring theorem from which Theorem~(thm:main) follows by 
 
 **Theorem (Main quotient-ring rank theorem $\cT(k,d)$).** 
 For all integers $d \ge 1$, $k \ge 2$, and $e \ge d$, there exist an ascending function $\mu_{k,d,e}\colon \N^e \to \N^e$ ($\ge B$) and a coordinatewise non-decreasing function $\xi_{k,d,e}\colon \N^e \to \N$, independent of $N$, such that for every $\mu_{k,d,e}$-strong graded subspace $U = \bigoplus_{i=1}^e U_i \subseteq S_{\le e}$ ($S = \C[x_1,\dots,x_N]$) and every simple and minimal homogeneous $\Sigma^k\Pi\Sigma\Pi^d$ identity $C = \sum_{i=1}^k T_i = 0$ in $R = S/(U)$,
-\[
+\begin{equation}
   \dim_{\C}\Span_{\C}\cI(C) \le \xi_{k,d,e}(\delta_U).
-\]
+\end{equation}
 
 We prove Theorem~(thm:main-quot) by lexicographic induction on $(d,k) \in \N_{\ge 1} \times \N_{\ge 2}$. The sole base case $k = 2$ holds immediately with $\mu_{2,d,e} = B$ and $\xi_{2,d,e}(\delta) = 0$: for any $B$-strong $U$, the ring $R = S/(U)$ is a positively graded UFD with $R^\times = \K^*$ by~(I1), so a simple identity $T_1 + T_2 = 0$ forces $T_1 = -T_2 \in \K^*$ and $\cI(C) = \emptyset$. For $k \ge 3$ and $d \ge 1$, Theorem~(thm:outer-reduction) deduces $\cT(k,d)$ from $\cT(r,d)$ ($2 \le r \le k-1$) and, when $d \ge 2$, from the following bounded-strength statement, which Sections~5--6 prove from $\cT(r,d)$ ($2 \le r \le k-1$) and $\cT(k,d-1)$:
 
@@ -441,14 +443,14 @@ We prove Theorem~(thm:main-quot) by lexicographic induction on $(d,k) \in \N_{\g
 ### Pseudo-distance and far-isolated tuples
 
 For $R = S/(U)$, $d \ge 1$, a graded subspace $V \subseteq R_{\le d}$, and a form $F \in R_d$, define the *degree-$d$ pseudo-distance*
-\[
+\begin{equation}
   \psdist_d(F, V) =
   \begin{cases}
     0 & \text{if } F \in \K[V]_d, \\
     1 + \min_{Q \in \K[V]_d} s_R(F - Q) & \text{if } F \notin \K[V]_d.
   \end{cases}
-\]
-At $d=1$, $\K[V]_1 = V_1$ and nonzero linear forms have infinite strength, so $\psdist_1(F,V)$ is $0$ on $V_1$ and $\infty$ outside $V_1$. Four elementary properties follow directly from the definition:
+\end{equation}
+At $d=1$, $\K[V]_1 = V_1$ and nonzero linear forms have infinite strength, so $\psdist_1(F,V)$ is $0$ on $V_1$ and $\infty$ outside $V_1$. Four elementary properties follow directly from~(eq:psdist):
 
 - [**(P1)**] $\psdist_d(F,V) = 0$ if and only if $F \in \K[V]_d$; $\psdist_d(F + Q_0, V) = \psdist_d(F,V)$ for all $Q_0 \in \K[V]_d$; and $\psdist_d(\lambda F, V) = \psdist_d(F,V)$ for all $\lambda \in \K^*$.
 
@@ -506,19 +508,19 @@ Every reduction in the proof passes through one of two mechanisms: taking a gene
 **Lemma (General-quotient circuit reduction).** 
 Let $U \subseteq S_{\le e}$ be $B$-strong, $R = S/(U)$, $C = \sum_{l=1}^k T_l = 0$ a simple minimal homogeneous $\Sigma^k\Pi\Sigma\Pi^d$ identity in $R$ ($k \ge 2$), and $W \subseteq R_{\le d}$ graded and $G$-lifted strong over $U$ for an ascending $G \ge B^\sharp$ ($W=0$ allowed, meaning $U$ is $G$-strong). Write $\varphi = \varphi_{W,\alpha}$ and $R'_\alpha = R[y]/I_{W,\alpha} \cong S[y]/(U')$ ($U' = U + I_{\widetilde{W},\alpha}$). For every $\alpha \in \K^{\dim W}$, $U'$ is $G$-strong in $S[y]$ with $\delta_{U'} = \delta_U + \delta_W$. For general $\alpha \in \K^{\dim W}$:
 
-- [(i)] \textup{(Gate merging.)} If $k \ge 3$ and $T_i \triangle T_j \subseteq \K[W]$ for some $i < j$, then $\varphi(T_i + T_j) = c(\alpha) y^{D_0}\varphi(\gcd_R(T_i,T_j))$ with $c(\alpha) \in \K^*$, and
+- \textup{(Gate merging.)} If $k \ge 3$ and $T_i \triangle T_j \subseteq \K[W]$ for some $i < j$, then $\varphi(T_i + T_j) = c(\alpha) y^{D_0}\varphi(\gcd_R(T_i,T_j))$ with $c(\alpha) \in \K^*$, and
 \[
   \widetilde{C}_\alpha = \simc\Bigl(\varphi(T_i + T_j) + \sum_{l \neq i,j} \varphi(T_l)\Bigr) = 0
 \]
 is a simple minimal homogeneous $\Sigma^{k-1}\Pi\Sigma\Pi^d$ identity in $R'_\alpha$.
 
-- [(ii)] \textup{(Degree or strength drop without merging.)} The circuit $\widetilde{C}_\alpha = \simc(\varphi(C)) = 0$ is a simple minimal homogeneous $\Sigma^k\Pi\Sigma\Pi^d$ identity in $R'_\alpha$. Moreover:
+- \textup{(Degree or strength drop without merging.)} The circuit $\widetilde{C}_\alpha = \simc(\varphi(C)) = 0$ is a simple minimal homogeneous $\Sigma^k\Pi\Sigma\Pi^d$ identity in $R'_\alpha$. Moreover:
 
-- [(ii-a)] if $d \ge 2$ and $B(W,C) = \emptyset$, then $\widetilde{C}_\alpha$ is a $\Sigma^k\Pi\Sigma\Pi^{d-1}$ identity;
+- [\textup{(ii-a)}] if $d \ge 2$ and $B(W,C) = \emptyset$, then $\widetilde{C}_\alpha$ is a $\Sigma^k\Pi\Sigma\Pi^{d-1}$ identity;
 
-- [(ii-b)] if $d \ge 2$ and $\psdist_d(F,W) < s_0$ ($s_0 \ge 1$) for all $F \in \cI(C) \cap R_d$, then every degree-$d$ irreducible factor $F'$ of $\widetilde{C}_\alpha$ satisfies $s_{R'_\alpha}(F') < s_0$.
+- [\textup{(ii-b)}] if $d \ge 2$ and $\psdist_d(F,W) < s_0$ ($s_0 \ge 1$) for all $F \in \cI(C) \cap R_d$, then every degree-$d$ irreducible factor $F'$ of $\widetilde{C}_\alpha$ satisfies $s_{R'_\alpha}(F') < s_0$.
 
-- [(iii)] \textup{(Span lifting.)} In either~\textup{(i)} or~\textup{(ii)}, if $\dim\Span\cI(\widetilde{C}_\alpha) \le D'$ for general $\alpha \in \K^{\dim W}$, then $\dim\Span\cI(C) \le \binom{\dim W + d}{d}\binom{D'+d+1}{d}$.
+- \textup{(Span lifting.)} In either~\textup{(i)} or~\textup{(ii)}, if $\dim\Span\cI(\widetilde{C}_\alpha) \le D'$ for general $\alpha \in \K^{\dim W}$, then $\dim\Span\cI(C) \le \binom{\dim W + d}{d}\binom{D'+d+1}{d}$.
 
 **Proof.** 
 The strength and dimension vector of $U'$ are given by~(I2). Restrict $\alpha$ to the nonempty Zariski-open subset of $\K^{\dim W}$ where: (I3)(a) holds for every $F \in \cI(C)$, for every proper nonempty sub-sum $\sum_{l \in J} T_l$, and (in~(i)) for $A_i + A_j$, where $T_i = G_{ij} A_i$, $T_j = G_{ij} A_j$, and $G_{ij} = \gcd_R(T_i,T_j)$ (here $A_i, A_j \in \K[W]_{D_0}$ and $A_i + A_j \neq 0$ by minimality since $k \ge 3$); (I3)(d) holds for every $F \in (\cI(C) \cap R_d)\setminus (W)R$; and~(I4) holds for every non-associate pair in $\cI(C)$.
@@ -543,11 +545,11 @@ The surviving images $\Phi(T_l)$ are nonzero homogeneous products of forms of de
 {d >= 1} and \texorpdfstring{$k \ge 3$}{k >= 3}}
 
 Fix $d \ge 1$, $k \ge 3$, and $e \ge d$, and assume $\cT(r,d)$ for all $2 \le r \le k-1$. Define
-\[
+\begin{equation}
   \mu^* = \max\Bigl(\max_{2 \le r \le k-1} \mu_{r,d,e},\; B^\sharp\Bigr),
   \qquad
   \xi^* = \max_{2 \le r \le k-1} \xi_{r,d,e},
-\]
+\end{equation}
 which are ascending and coordinatewise non-decreasing, respectively (at $k=3$, $\mu^* = B^\sharp$ and $\xi^* = 0$). For $\delta \in \N^e$, set
 \begin{align*}
   a(\delta) &= \xi^*(\delta + e_d) + 1,
@@ -574,18 +576,14 @@ Note that $a \ge 1$, $b \ge 18$, $M \ge 3$, and $\smin_S(U_i) \ge \mu^*_i(\delta
 We first construct a decreasing-degree priority core $V^{\mathrm{core}}$. Iterating over all pairs $1 \le i < j \le k$, greedily select $a$ forms $G^{ij}_1,\dots,G^{ij}_a \in T_i \triangle T_j$ linearly independent of all previously selected forms, always choosing a form of largest available degree. If some pair fails, then $\dim\Span(T_i \triangle T_j) < \binom{k}{2} a \le k^2 a$, giving outcome~(1). Otherwise, the span $V^{\mathrm{core}} \subseteq R_{\le d}$ of all selected forms has dimension $\binom{k}{2} a$ and satisfies the *priority property*: whenever $\deg G^{ij}_r < d$ for some $r$, we have $(T_i \triangle T_j) \cap R_d \subseteq V^{\mathrm{core}}_d$.
 
 Next, isolate the strong degree-$d$ factors outside $\K[V^{\mathrm{core}}]_d$:
-\[
+\begin{equation}
   \cB_d = \bigl\{Q \in (\cI(C) \cap R_d) \setminus \K[V^{\mathrm{core}}]_d : \K Q \text{ is } \mu^*\text{-lifted strong over } U\bigr\}.
-\]
+\end{equation}
 Every $P \in (\cI(C) \cap R_d) \setminus (\cB_d \cup \K[V^{\mathrm{core}}]_d)$ fails $\mu^*$-lifted strength in degree $d$ (other degrees are guarded by $U$), so some lift $\widetilde{P}$ and $u \in U_d$ satisfy $s_R(P) \le s_S(u + \widetilde{P}) < \mu^*_d(\delta_U + e_d)$ (forcing $d \ge 2$). By~(P3), every such $P$ satisfies $\psdist_d(P, V^{\mathrm{core}}) \le s_R(P) + 1 < M$.
 
-Let $\cB'_d \subset \PP(R_d / \K[V^{\mathrm{core}}]_d)$ be the projective image of $\cB_d$, equipped with the pseudo-distance $D$ attached to $V^{\mathrm{base}} = V^{\mathrm{core}}$. Suppose first that $\cB'_d$ contains an $M$-far $b$-tuple isolated in $\cB'_d$, and pick preimages $\cH = \{H_1,\dots,H_b\} \subseteq \cB_d$. By construction:
+Let $\cB'_d \subset \PP(R_d / \K[V^{\mathrm{core}}]_d)$ be the projective image of the set $\cB_d$ in~(eq:Bd-def), equipped with the pseudo-distance $D$ attached to $V^{\mathrm{base}} = V^{\mathrm{core}}$. Suppose first that $\cB'_d$ contains an $M$-far $b$-tuple isolated in $\cB'_d$, and pick preimages $\cH = \{H_1,\dots,H_b\} \subseteq \cB_d$.
 
-- [(W1)] for each $H \in \cH$, $\overline{R} = R/(H) \cong S/(U + \K\widetilde{H})$ is a positively graded CM UFD with $(H)_{<d} = 0$ and $(H)_d = \K H$, so $\overline{Q} \neq 0$ for every $Q \in \cI(C)$ non-associate to $H$;
-
-- [(W2)] $\psdist_d(H^*, V^{\mathrm{core}}) \ge M$ for every nonzero $H^* \in \Span(\cH)$ (in particular, $H_1,\dots,H_b$ are linearly independent modulo $\K[V^{\mathrm{core}}]_d$);
-
-- [(W3)] every $F \in \cB_d \cap (\Span(\cH) + \K[V^{\mathrm{core}}]_d)$ lies in $\K H_r + \K[V^{\mathrm{core}}]_d$ for some $r \in [b]$.
+By construction, the set $\cH$ enjoys three properties. First,~\textup{(W1)}: for each $H \in \cH$, the quotient $\overline{R} = R/(H) \cong S/(U + \K\widetilde{H})$ is a positively graded CM UFD with $(H)_{<d} = 0$ and $(H)_d = \K H$, so $\overline{Q} \neq 0$ for every $Q \in \cI(C)$ non-associate to $H$. Second,~\textup{(W2)}: $\psdist_d(H^*, V^{\mathrm{core}}) \ge M$ for every nonzero $H^* \in \Span(\cH)$ (in particular, $H_1,\dots,H_b$ are linearly independent modulo $\K[V^{\mathrm{core}}]_d$). Third,~\textup{(W3)}: every $F \in \cB_d \cap (\Span(\cH) + \K[V^{\mathrm{core}}]_d)$ lies in $\K H_r + \K[V^{\mathrm{core}}]_d$ for some $r \in [b]$.
 
 Fix $H \in \cH$ and a pair $i < j$ with $H \nmid T_i T_j$, and write $G_r = G^{ij}_r$ for its core forms. Call $H$ *core-preserving* for $(i,j)$ if $\Span\{G_r, H\} \cap (T_i \triangle T_j) \subseteq \K G_r$ for every $r \in [a]$, and *core-collapsing* otherwise (in which case some $G_r$ has degree $d$ and some $F = \alpha' G_r + \alpha'' H$ lies in $(T_i \triangle T_j) \cap R_d$ with $\alpha', \alpha'' \in \K^*$, since $H \notin T_i \triangle T_j$).
 
@@ -623,7 +621,7 @@ Under outcome~(3), if $d=1$ we directly have $\dim\Span\cI(C) \le \dim V \le g =
 
 ## The disjoint-block Jacobian bound and the frozen output
 
-Throughout Sections~5--6, fix $d \ge 2$, $k \ge 3$, $e \ge d$, and $s_0 \ge 1$, assume $\cT(r,d)$ ($2 \le r \le k-1$) and $\cT(k,d-1)$, let $\mu^*, \xi^*$ be as in Section~(sec:outer), fix a $B$-strong graded $U \subseteq S_{\le e}$ of dimension vector $\delta_U$, put $R = S/(U)$, and fix a simple minimal homogeneous $\Sigma^k\Pi\Sigma\Pi^d$ identity $C = \sum_{i=1}^k T_i = 0$ in $R$ with $s_R(F) < s_0$ for every $F \in \cI(C) \cap R_d$. For graded $X \subseteq R_{\le d-1}$, we write $\tau(X) = (\dim X_{d-1},\dots,\dim X_1) \in \N^{d-1}$.
+Throughout Sections~5--6, fix $d \ge 2$, $k \ge 3$, $e \ge d$, and $s_0 \ge 1$, assume $\cT(r,d)$ ($2 \le r \le k-1$) and $\cT(k,d-1)$, let $\mu^*, \xi^*$ be as in~(eq:mu-xi-star), fix a $B$-strong graded $U \subseteq S_{\le e}$ of dimension vector $\delta_U$, put $R = S/(U)$, and fix a simple minimal homogeneous $\Sigma^k\Pi\Sigma\Pi^d$ identity $C = \sum_{i=1}^k T_i = 0$ in $R$ with $s_R(F) < s_0$ for every $F \in \cI(C) \cap R_d$. For graded $X \subseteq R_{\le d-1}$, we write $\tau(X) = (\dim X_{d-1},\dots,\dim X_1) \in \N^{d-1}$.
 
 ### The disjoint-block Jacobian bound
 
@@ -663,7 +661,7 @@ Using only $(k,d,e,\delta_U,s_0)$ and the fixed functions $B$, $B^\sharp$, $\mu^
 
 - Put $\kappa_0 = 2s_0\,\mathbf{1}_{<d}$. For each $F \in \cI(C) \cap R_d$, fix an $s_0$-collapse $F = \sum_{u=1}^{s_0} A_u B_u$ and define $\collapse(F) = \{A_1, B_1, \dots, A_{s_0}, B_{s_0}\}\setminus\{0\} \subseteq R_{\le d-1}$.
 
-- Put $C^*_{\mathrm{IB}}(d) = \tfrac{1}{2}(d-1)(d+1)(d+2)$ (Theorem~(thm:cib)), $C_{\mathrm{bad}} = 4s_0 + C^*_{\mathrm{IB}}(d)$, and $\beta = \binom{k}{2} C_{\mathrm{bad}} + 1$.
+- Put $C^*_{\mathrm{IB}}(d) = \tfrac{1}{2}(d-1)(d+1)(d+2)$ as in~(eq:cib-def), $C_{\mathrm{bad}} = 4s_0 + C^*_{\mathrm{IB}}(d)$, and $\beta = \binom{k}{2} C_{\mathrm{bad}} + 1$.
 
 - Put $\eta_{\mathrm{jac}} = \max(3, 4s_0)$ and $B_{\mathrm{base}} = B_{\eta_{\mathrm{jac}}}$ as in Lemma~(lem:jacobian) (with $s_1 = 2s_0$).
 
@@ -692,10 +690,10 @@ By downward induction via Lemma~(lem:regularization)(a), each $m^{(s+1)}_t$ is n
 
 \medskip
 \noindent**Invariant at round $t$.**
-We maintain a $B_0$-lifted-strong graded subspace $Y^{(t)} \subseteq R_{\le d-1}$ with $\delta_{Y^{(t)}} \le \bar{Y}_t$, and for every $F \in B(Y^{(t)}, C)$ a graded subspace $X^{(t)}_F \subseteq R_{\le d-1}$ with $\delta_{X^{(t)}_F} \le \bar{M}_t$ and $F \in \K[Y^{(t)} + X^{(t)}_F]_d$. Define the lexicographic potential
-\[
+We maintain a $B_0$-lifted-strong graded subspace $Y^{(t)} \subseteq R_{\le d-1}$ with $\delta_{Y^{(t)}} \le \bar{Y}_t$, and for every $F \in B(Y^{(t)}, C)$ (defined in~(eq:B-YC)) a graded subspace $X^{(t)}_F \subseteq R_{\le d-1}$ with $\delta_{X^{(t)}_F} \le \bar{M}_t$ and $F \in \K[Y^{(t)} + X^{(t)}_F]_d$. Define the lexicographic potential
+\begin{equation}
   \tau_{\max}(t) = \max^{\mathrm{lex}}_{F \in B(Y^{(t)}, C)} \tau(X^{(t)}_F) \in \N^{d-1},
-\]
+\end{equation}
 with $\tau_{\max}(t) = \mathbf{0}$ when $B(Y^{(t)}, C) = \emptyset$. Since $F \in B(Y^{(t)}, C)$ implies $F \notin (Y^{(t)})R$ and hence $X^{(t)}_F \neq 0$, we have $\tau_{\max}(t) = \mathbf{0}$ if and only if $B(Y^{(t)}, C) = \emptyset$, and $\tau_{\max}(t) \le (\bar{M}_{t,d-1},\dots,\bar{M}_{t,1})$.
 
 \medskip
@@ -708,19 +706,25 @@ First, let $Y^* \subseteq R_{\le d-1}$ be a $B^{(t)}_{Y^*}$-hull of $Y^{(t)}$ ov
 
 Otherwise $B(Y^*, C) \neq \emptyset$. Set $Z_0 = Y^*$, and for $s = 0,\dots,\beta-1$ (maintaining that $Z_s$ is $B^{(s)}_t$-lifted strong) do the following:
 
-- For each $F \in B(Y^*, C)$, apply Lemma~(lem:regularization)(b) with $(V, X, G, \mu) = (Y^*,\, X^{(t)}_F,\, B^{(s+1)}_t,\, \bar{M}_t)$ (valid since $B^{(t)}_{Y^*} \ge h_{B^{(1)}_t,\bar{M}_t} \ge h_{B^{(s+1)}_t,\bar{M}_t}$) to obtain a graded subspace $X^{\mathrm{c}(s+1)}_F \subseteq R_{\le d-1}$ such that $Y^* \oplus X^{\mathrm{c}(s+1)}_F$ is $B^{(s+1)}_t$-lifted strong, $F \in \K[Y^* + X^{(t)}_F]_d \subseteq \K[Y^* \oplus X^{\mathrm{c}(s+1)}_F]_d$, $\delta_{X^{\mathrm{c}(s+1)}_F} \le m^{(s+1)}_t(\delta_U + \delta_{Y^*})$, and $\tau(X^{\mathrm{c}(s+1)}_F) \le_{\mathrm{lex}} \tau(X^{(t)}_F)$.
+- For each $F \in B(Y^*, C)$, apply Lemma~(lem:regularization)(b) to the quadruple $(V, X, G, \mu) = (Y^*,\allowbreak X^{(t)}_F,\allowbreak B^{(s+1)}_t,\allowbreak \bar{M}_t)$ (valid since $B^{(t)}_{Y^*} \ge h_{B^{(1)}_t,\bar{M}_t} \ge h_{B^{(s+1)}_t,\bar{M}_t}$) to obtain a graded subspace $X^{\mathrm{c}(s+1)}_F \subseteq R_{\le d-1}$ such that $Y^* \oplus X^{\mathrm{c}(s+1)}_F$ is $B^{(s+1)}_t$-lifted strong and
+\begin{gather*}
+  F \in \K[Y^* + X^{(t)}_F]_d \subseteq \K[Y^* \oplus X^{\mathrm{c}(s+1)}_F]_d, \\
+  \delta_{X^{\mathrm{c}(s+1)}_F} \le m^{(s+1)}_t(\delta_U + \delta_{Y^*}),
+  \qquad
+  \tau(X^{\mathrm{c}(s+1)}_F) \le_{\mathrm{lex}} \tau(X^{(t)}_F).
+\end{gather*}
 
 - If some $H_{s+1} \in B(Y^*, C)$ has $Z_s + X^{\mathrm{c}(s+1)}_{H_{s+1}}$ direct and $B^{(s+1)}_t$-lifted strong (automatic at $s=0$), put $X_{s+1} = X^{\mathrm{c}(s+1)}_{H_{s+1}}$ and $Z_{s+1} = Z_s \oplus X_{s+1}$, giving $\delta_{Z_{s+1}} \le \delta_{Z_s} + m^{(s+1)}_t(\delta_U + \bar{Y}^*_t)$.
 
-- Otherwise ($1 \le s \le \beta-1$), *restart*: set $Y^{(t+1)} = Z_s$ ($\delta_{Z_s} \le \bar{Z}_{t,s} \le \bar{Y}_{t+1}$). For every $F \in B(Z_s, C) \subseteq B(Y^*, C)$, apply Lemma~(lem:regularization)(b) to $(Z_s,\, X^{\mathrm{c}(s+1)}_F,\, B^{(s+1)}_t,\, m^{(s+1)}_t(\delta_U + \delta_{Z_s}))$ to obtain $X^{(t+1)}_F$; this is valid because $Z_s$ is $B^{(s)}_t$-lifted strong and $\delta_{X^{\mathrm{c}(s+1)}_F} \le m^{(s+1)}_t(\delta_U + \delta_{Y^*}) \le m^{(s+1)}_t(\delta_U + \delta_{Z_s})$. Then $\delta_{X^{(t+1)}_F} \le \bar{M}_{t+1}$ and, since the equality condition of Lemma~(lem:regularization)(b)(4) failed for every $F \in B(Y^*, C)$, we have $\tau(X^{(t+1)}_F) <_{\mathrm{lex}} \tau(X^{\mathrm{c}(s+1)}_F) \le_{\mathrm{lex}} \tau_{\max}(t)$ for all $F \in B(Y^{(t+1)}, C)$. Since $\tau_{\max}(t) \neq \mathbf{0}$, this gives $\tau_{\max}(t+1) <_{\mathrm{lex}} \tau_{\max}(t)$ and restores the invariant at round $t+1$.
+- Otherwise ($1 \le s \le \beta-1$), *restart*: set $Y^{(t+1)} = Z_s$ ($\delta_{Z_s} \le \bar{Z}_{t,s} \le \bar{Y}_{t+1}$). For every $F \in B(Z_s, C) \subseteq B(Y^*, C)$, apply Lemma~(lem:regularization)(b) to $(Z_s,\, X^{\mathrm{c}(s+1)}_F,\, B^{(s+1)}_t,\, m^{(s+1)}_t(\delta_U + \delta_{Z_s}))$ to obtain $X^{(t+1)}_F$; this is valid because $Z_s$ is $B^{(s)}_t$-lifted strong and $\delta_{X^{\mathrm{c}(s+1)}_F} \le m^{(s+1)}_t(\delta_U + \delta_{Y^*}) \le m^{(s+1)}_t(\delta_U + \delta_{Z_s})$. Then $\delta_{X^{(t+1)}_F} \le \bar{M}_{t+1}$ and, since the equality condition of Lemma~(lem:regularization)(b)(4) failed for every $F \in B(Y^*, C)$, we have $\tau(X^{(t+1)}_F) <_{\mathrm{lex}} \tau(X^{\mathrm{c}(s+1)}_F) \le_{\mathrm{lex}} \tau_{\max}(t)$ for all $F \in B(Y^{(t+1)}, C)$. Since $\tau_{\max}(t) \neq \mathbf{0}$, the potential~(eq:tau-max) strictly decreases ($\tau_{\max}(t+1) <_{\mathrm{lex}} \tau_{\max}(t)$) and restores the invariant at round $t+1$.
 
 Reaching $s = \beta$ terminates with the *frozen output* $(Y^*, Z_\beta, H_1,\dots,H_\beta)$.
 
 **Proposition (Termination and frozen output).** 
 The set $\cW$ of finite sequences $(\omega_0,\dots,\omega_T)$ in $\N^{d-1}$ with $\omega_t \le (\bar{M}_{t,d-1},\dots,\bar{M}_{t,1})$ and $\omega_{t+1} <_{\mathrm{lex}} \omega_t$ is finite. Let $T_{\max} \ge 1$ be the maximum length of a sequence in $\cW$, and define
-\[
+\begin{equation}
   m^{\mathrm{alg}}(\delta_U, s_0) = \max_{0 \le t \le T_{\max}} h_{B^{(t)}_{Y^*},\bar{Y}_t}(\delta_U) \in \N^e
-\]
+\end{equation}
 (so $m^{\mathrm{alg}}(\delta_U, s_0) \ge B^{(0)}_{Y^*}(\delta_U) \ge B_0(\delta_U) \ge B_{\mathrm{out}}(\delta_U) \ge B^\sharp(\delta_U)$). If $\smin_S(U_i) \ge m^{\mathrm{alg}}(\delta_U, s_0)_i$ for all $i \in [e]$, then every step is defined and the construction terminates in some round $t < T_{\max}$ either:
 
 - in Branch~A at a $B^{(t)}_{Y^*}$- (hence $B_0$-, $B_{\mathrm{out}}$-, $B^\sharp$-) lifted-strong $Y^* \subseteq R_{\le d-1}$ with $\delta_{Y^*} \le \bar{Y}^{*\max} = \max_{t \le T_{\max}} \bar{Y}^*_t$ and $B(Y^*, C) = \emptyset$; or
@@ -825,9 +829,9 @@ For~(3), the ideal $(h_s, h_{s'})B_{\mathrm{deh}}[z_1^{-1}] = (\widetilde{H}_s, 
 
 **Lemma (Disjoint-block algebraic field intersection).** 
 Let $k_0 = \overline{k_0}$ be an algebraically closed field of characteristic zero, $X_1,\dots,X_m$ ($m \ge 1$) pairwise disjoint finite nonempty sets of indeterminates, $K = k_0(X_1,\dots,X_m)$, and $F_r = k_0((X_j)_{j \neq r})$. Inside a fixed algebraic closure $\overline{K}$,
-\[
+\begin{equation}
   \bigcap_{r=1}^m \overline{F_r}(X_r) = K.
-\]
+\end{equation}
 
 **Proof.** 
 For $m = 1$, $\overline{F_1}(X_1) = k_0(X_1) = K$. For $m = 2$, write $X = X_1$, $Y = X_2$, $E_1 = \overline{k_0(Y)}$, $E_2 = \overline{k_0(X)}$, $L_1 = E_1(X)$, and $L_2 = E_2(Y)$. Setting $T = k_0(Y)[X]\setminus\{0\}$, the localization $E_1 \otimes_{k_0(Y)} K = T^{-1} E_1[X]$ is a domain whose elements each lie in a finite-dimensional $K$-subalgebra (as $E_1/k_0(Y)$ is algebraic), hence a field; thus multiplication identifies $E_1 \otimes_{k_0(Y)} K \cong L_1$, and symmetrically $K \otimes_{k_0(X)} E_2 \cong L_2$. With $D_0 = k_0(Y) \otimes_{k_0} k_0(X) \hookrightarrow E_1 \otimes_{k_0} E_2$ and $S_0 = D_0\setminus\{0\}$ ($S_0^{-1} D_0 = K$), we obtain
@@ -844,13 +848,13 @@ By Noether~\cite{Noe22} and Ruppert~\cite{Rup86}, in the form~\cite[Theorem~1]{B
 
 **Theorem (Disjoint-block non-prime bound).** 
 Set $N(m) = m^2 - 1$ and
-\[
+\begin{equation}
   C^*_{\mathrm{IB}}(d) = d(d-1) + (d-1) + \frac{1}{2} d N(d) = \frac{1}{2}(d-1)(d+1)(d+2).
-\]
+\end{equation}
 For every $d \ge 2$ and every weighted-homogeneous irreducible polynomial $P \in A[y_1,\dots,y_r]_m \setminus A_m$ ($1 \le m \le d$, with $\deg y_j \in \{1,\dots,d-1\}$),
-\[
+\begin{equation}
   \bigl|\cN(P)\bigr| = \bigl|\{s \in [\beta] : (\widetilde{H}_s, P)A[y] \text{ is not prime}\}\bigr| \le C^*_{\mathrm{IB}}(d).
-\]
+\end{equation}
 
 **Proof.** 
 Put $R_s = A/(\widetilde{H}_s)$, $K_s = \Frac(R_s)$, and $\overline{P}_s = P \bmod (\widetilde{H}_s) \in R_s[y]$. Because every nonzero $y^{\mathbf{e}}$-coefficient ($\mathbf{e} \neq \mathbf{0}$) of $P$ has weight at most $m - 1 \le d - 1 < d$, it lies outside $(\widetilde{H}_s)$, so $\deg_y \overline{P}_s = \deg_y P \ge 1$. Partition $\cN(P) = \cN_{\mathrm{I}}(P) \sqcup \cN_{\mathrm{II}}(P)$, where $\cN_{\mathrm{I}}(P)$ consists of those $s$ for which $\overline{P}_s$ is reducible in $K_s[y]$, and $\cN_{\mathrm{II}}(P)$ consists of those $s$ for which $\overline{P}_s$ is irreducible in $K_s[y]$ yet $(\overline{P}_s)R_s[y]$ is not prime.
@@ -865,7 +869,7 @@ To bound $\cN_{\mathrm{I}}(P)$, note that if $\deg_y P = 1$ then $\cN_{\mathrm{I
 
 We next show that $P_1$ becomes geometrically irreducible after moving at most $d - 1$ blocks out of the coefficient field. For $T \subseteq [\beta]$, set $K(T) = \K((\widehat{X}_j)_{j \notin T})$, $W(T) = (\widehat{X}_j)_{j \in T} \cup \hat{y}$, and let $t(T)$ be the number of irreducible factors of $P_1$ in $\overline{K(T)}[W(T)]$. By Gauss's lemma, $P_1$ is irreducible (hence squarefree over $\overline{K(T)}$) in $K(T)[W(T)]$, with $t(\emptyset) \le d$. Taking Galois norms over $K(T \cup \{r\})$ rules out $W(T)$-free factors (as $\deg_{\hat{y}} P_1 \ge 2$ and $\hat{y} \subseteq W(T)$), so $t(T \cup \{r\}) \le t(T)$.
 
-Greedily adding an index $r$ whenever $t$ strictly drops reaches a subset $T_0 \subseteq [\beta]$ with $|T_0| \le d - 1$ such that $t(T_0 \cup \{r\}) = t(T_0)$ for every $r \notin T_0$. If $t(T_0) \ge 2$, then $T_0 \subsetneq [\beta]$ (since $t([\beta]) = 1$). Fixing a monomial order $\prec$ on $W(T_0)$, uniqueness of $\prec$-monic factorization in $\overline{K(T_0)}[W(T_0)]$ places every factor's coefficients inside $\bigcap_{r \notin T_0} \overline{K(T_0 \cup \{r\})}(\widehat{X}_r)$, which equals $K(T_0)$ by Lemma~(lem:field-int), contradicting irreducibility of $P_1$ in $K(T_0)[W(T_0)]$. Thus $t(T_0) = 1$; since $\overline{K(T_0)}$ is algebraically closed and $\deg_{W(T_0)} P_1 \ge \deg_{\hat{y}} P_1 \ge 2$, this forces $n' = |W(T_0)| \ge 2$.
+Greedily adding an index $r$ whenever $t$ strictly drops reaches a subset $T_0 \subseteq [\beta]$ with $|T_0| \le d - 1$ such that $t(T_0 \cup \{r\}) = t(T_0)$ for every $r \notin T_0$. If $t(T_0) \ge 2$, then $T_0 \subsetneq [\beta]$ (since $t([\beta]) = 1$). Fixing a monomial order $\prec$ on $W(T_0)$, uniqueness of $\prec$-monic factorization in $\overline{K(T_0)}[W(T_0)]$ places every factor's coefficients inside $\bigcap_{r \notin T_0} \overline{K(T_0 \cup \{r\})}(\widehat{X}_r)$, which equals $K(T_0)$ by~(eq:field-int) in Lemma~(lem:field-int), contradicting irreducibility of $P_1$ in $K(T_0)[W(T_0)]$. Thus $t(T_0) = 1$; since $\overline{K(T_0)}$ is algebraically closed and $\deg_{W(T_0)} P_1 \ge \deg_{\hat{y}} P_1 \ge 2$, this forces $n' = |W(T_0)| \ge 2$.
 
 Finally, put $m_0 = \deg_{W(T_0)} P_1 \in [2,d]$. For every $s \in \cN_{\mathrm{I}}(P) \setminus T_0$, let $L_s = \Frac(\K[\widehat{X}_{\notin T_0}]/(h_s))$, so $F_s = L_s(\widehat{X}_{T_0})$. By the dehomogenization step and Gauss's lemma over the UFD $L_s[\widehat{X}_{T_0}]$, $\overline{P}_{1,s}$ is reducible in $L_s[W(T_0)]$.
 
@@ -897,9 +901,9 @@ Let $\cU_1 \subseteq \cU_0$ be a nonempty Zariski-open subset on which $\psi(F) 
 - $\dim\Span(T_i \triangle T_j) \le \tilde{\rho}$; or
 
 - there is a nonempty Zariski-open subset $\cU^{(i,j)} \subseteq \cU_1$ such that for every $\theta \in \cU^{(i,j)}$ there exists $E_{ij}(\theta) \subseteq [\beta]$ with $|E_{ij}(\theta)| \le C_{\mathrm{bad}}$ having the property that, for every $s \in [\beta] \setminus E_{ij}(\theta)$ with $\widetilde{H}_s \nmid T'_i T'_j$, there is a nonempty Zariski-open $\cV^{(i,j)}_{\theta,s} \subseteq Z(\widetilde{H}_s)$ on which $\varphi_{V_s(\theta),\gamma}(T'_i), \varphi_{V_s(\theta),\gamma}(T'_j) \neq 0$ and
-\[
+\begin{equation}
   \dim\Span\bigl(\varphi_{V_s(\theta),\gamma}(T'_i) \triangle \varphi_{V_s(\theta),\gamma}(T'_j)\bigr) > D'_{\mathrm{target}}.
-\]
+\end{equation}
 
 **Proof.** 
 For $\theta \in \cU_1$, Lemma~(lem:gen-quot-red)(ii) ensures that $\widetilde{C}_\theta = \sum_{l=1}^k T'_l = 0$ is simple and minimal ($\simc$ divides only by $c_0 z_1^{t_0}$), with $T'_i \triangle T'_j = \psi(T_i) \triangle \psi(T_j)$ up to association (Lemma~(lem:gcd-mult)(b)). Since $z_1 \nmid \widetilde{H}_s$, property~(I4) shows that $\widetilde{H}_s \mid T'_l$ if and only if $H_s \mid T_l$, so $\widetilde{H}_s \in \cI(\widetilde{C}_\theta) \cap (R'_\theta)_d$. Fixing pairwise non-associate representatives of $\cI(\widetilde{C}_\theta)$, set
@@ -908,7 +912,7 @@ For $\theta \in \cU_1$, Lemma~(lem:gen-quot-red)(ii) ensures that $\widetilde{C}
 \]
 split into degree $d$ and degrees at most $d-1$. By primality of $z_1$~(I3)(c),~(I4), and Lemma~(lem:gcd-mult)(c), an irreducible $Q \not\sim z_1$ lies in $\cD_{ij}(\theta)$ up to $\K^*$ if and only if $Q \mid \psi(F)$ for some $F \in T_i \triangle T_j$. Consequently, every $F \in T_i \triangle T_j$ maps into the span of products of at most $d$ elements of $\{z_1\} \cup \cD_{ij}(\theta)$, and every $F' \in \cD_{ij,d}(\theta)$ satisfies $F' \sim \psi(F)$ for some $F \in \cI(C) \cap R_d$ (so projecting $\collapse(F)$ under $\psi$ gives an $s_0$-collapse of $F'$ in $R'_\theta$).
 
-If $\cU_{\le} = \{\theta \in \cU_1 : \dim\Span\cD_{ij}(\theta) \le D_0\}$ is Zariski-dense in $\K^{\dim Y^*}$, then $\dim\Span\psi(T_i \triangle T_j) \le \binom{D_0+d+1}{d}$ on $\cU_{\le}$, and Lemma~(lem:eval-lifting)(i) (with $V = Y^*$) yields~(1).
+Set $\cU_{\le} = \{\theta \in \cU_1 : \dim\Span\cD_{ij}(\theta) \le D_0\}$. If $\cU_{\le}$ is Zariski-dense in $\K^{\dim Y^*}$, then $\dim\Span\psi(T_i \triangle T_j) \le \binom{D_0+d+1}{d}$ on $\cU_{\le}$, and Lemma~(lem:eval-lifting)(i) (with $V = Y^*$) yields~(1).
 
 Assume otherwise, so $\cU^{(i,j)} = \cU_1 \setminus \overline{\cU_{\le}}$ is nonempty and Zariski-open, and every $\theta \in \cU^{(i,j)}$ satisfies
 \[
@@ -924,7 +928,7 @@ Then $F^*_v - c_0 G_v = \sum_{s \in S_v} c_s \widetilde{H}_s$ ($c_0, c_s \in \K^
 
 Let $V_{\mathrm{all}}(\theta) \oplus Y_v \subseteq (R'_\theta)_{\le d}$ be a $B$-hull of $F^*_v$ over the $B^\sharp$-lifted-strong space $V_{\mathrm{all}}(\theta)$, with homogeneous bases $y$ of $(Y_v)_{<d}$ and $w = (w_1,\dots,w_q)$ of $(Y_v)_d$. By weighted homogeneity, $F^*_v = \sum_{l=1}^q c'_l w_l + P_0(z_1,\widetilde{X},y)$ ($c'_l \in \K$, $P_0 \in A[y]_d$).
 
-If some $c'_{l_0} \neq 0$, then $A[y,w]/(\widetilde{H}_s, F^*_v) \cong (A/(\widetilde{H}_s))[y, w_{\neq l_0}]$ is a domain for every $s \in [\beta]$. If all $c'_l = 0$, then $F^*_v = P_0 \in A[y]_d \setminus A_d$ is irreducible in $A[y]$ and Theorem~(thm:cib) ($m = d$) bounds its non-prime indices in $A[y]$ by $C^*_{\mathrm{IB}}(d)$. By Lemma~(lem:prime-ext), in both cases $\cN(F^*_v) = \{s \in [\beta] : (\widetilde{H}_s, F^*_v)R'_\theta \text{ is not prime}\}$ has size at most $C^*_{\mathrm{IB}}(d)$.
+If some $c'_{l_0} \neq 0$, then $A[y,w]/(\widetilde{H}_s, F^*_v) \cong (A/(\widetilde{H}_s))[y, w_{\neq l_0}]$ is a domain for every $s \in [\beta]$. If all $c'_l = 0$, then $F^*_v = P_0 \in A[y]_d \setminus A_d$ is irreducible in $A[y]$ and~(eq:cib-bound) in Theorem~(thm:cib) ($m = d$) bounds its non-prime indices in $A[y]$ by $C^*_{\mathrm{IB}}(d)$. By Lemma~(lem:prime-ext), in both cases $\cN(F^*_v) = \{s \in [\beta] : (\widetilde{H}_s, F^*_v)R'_\theta \text{ is not prime}\}$ has size at most $C^*_{\mathrm{IB}}(d)$.
 
 Put $B_v = S_v \cup \cN(F^*_v)$, so $|B_v| \le 4s_0 + C^*_{\mathrm{IB}}(d) = C_{\mathrm{bad}}$, and define
 \[
@@ -962,7 +966,7 @@ To prove $\BS(k,d)$ ($d \ge 2$, $k \ge 3$, $e \ge d$, $s_0 \ge 1$), it suffices 
   x(\delta_U) = \max\biggl(&\binom{\|\bar{Y}^{*\max}\|_1 + d}{d}\binom{\xi_{k,d-1,e}(\delta_U + \bar{Y}^{*\max}) + d + 1}{d}, \\
   &\binom{n_1 + d}{d}\binom{\xi^*(\delta_U + C_1) + d + 1}{d}\biggr).
 \end{align*}
-Assume $\smin_S(U_i) \ge m(\delta_U)_i$ for all $i \in [e]$. Proposition~(prop:frozen) leads to three branches:
+Assume $\smin_S(U_i) \ge m(\delta_U)_i$ for all $i \in [e]$ (where $m^{\mathrm{alg}}(\delta_U,s_0)$ is defined in~(eq:malg)). Proposition~(prop:frozen) leads to three branches:
 
 In *Branch~A* ($B(Y^*, C) = \emptyset$), $Y^* \subseteq R_{\le d-1}$ is $B_{\mathrm{out}}$-lifted strong with $\delta_{Y^*} \le \bar{Y}^{*\max}$ ($Y^* = 0$ allowed). Lemma~(lem:gen-quot-red)(ii-a) (with $W = Y^*$ and $G = B_{\mathrm{out}} \ge \mu_{k,d-1,e}$), the inductive hypothesis $\cT(k,d-1)$, and Lemma~(lem:gen-quot-red)(iii) give $\dim\Span\cI(C) \le x(\delta_U)$.
 
@@ -975,103 +979,111 @@ Pick an index $s_* \in [\beta] \setminus \bigcup_{i<j} E_{ij}(\theta_*)$ and set
   \gamma_* \in \bigcap_{l \in S_{\mathrm{surv}}} \bigl\{\gamma \in Z(\widetilde{H}_{s_*}) : \varphi_{V_{s_*}(\theta_*),\gamma}(T'_l) \neq 0\bigr\}
   \;\cap\; \bigcap_{\substack{i < j \\ i,j \in S_{\mathrm{surv}}}} \cV^{(i,j)}_{\theta_*, s_*},
 \]
-where each open set in the first intersection is nonempty as in Theorem~(thm:target-survival)(1). The graded homomorphism $\Phi = \varphi_{V_{s_*}(\theta_*),\gamma_*}|_{R'_{\theta_*}}\colon R'_{\theta_*} \to \overline{R}'' = R'_{\theta_*}[z_2]/I_{V_{s_*}(\theta_*),\gamma_*}$ annihilates every gate outside $S_{\mathrm{surv}}$, keeps every gate in $S_{\mathrm{surv}}$ nonzero, and yields $\dim\Span(\Phi(T'_i) \triangle \Phi(T'_j)) > D'_{\mathrm{target}}$ for every pair $i < j$ in $S_{\mathrm{surv}}$.
+where each open set in the first intersection is nonempty as in Theorem~(thm:target-survival)(1). The graded homomorphism $\Phi = \varphi_{V_{s_*}(\theta_*),\gamma_*}|_{R'_{\theta_*}}\colon R'_{\theta_*} \to \overline{R}'' = R'_{\theta_*}[z_2]/I_{V_{s_*}(\theta_*),\gamma_*}$ annihilates every gate outside $S_{\mathrm{surv}}$, keeps every gate in $S_{\mathrm{surv}}$ nonzero, and satisfies~(eq:dichot-lb), giving $\dim\Span(\Phi(T'_i) \triangle \Phi(T'_j)) > D'_{\mathrm{target}}$ for every pair $i < j$ in $S_{\mathrm{surv}}$.
 
-Lemma~(lem:surviving-sub) produces $3 \le |J| \le k-1$ ($k \ge 4$) and a simple minimal homogeneous $\Sigma^{|J|}\Pi\Sigma\Pi^d$ identity in $\overline{R}''$ whose factor span strictly exceeds $D'_{\mathrm{target}}$. By Lemma~(lem:strength-transfer) and~(I2), $\overline{R}''$ is $\mu^*$- (hence $\mu_{|J|,d,e}$-) strong of dimension vector $\delta_U + \delta_{Y^*} + \delta_{V_{s_*}(\theta_*)} \le \delta_U + \bar{Y}^{*\max} + e_1 + \bar{Z}^{\max}$, so $D'_{\mathrm{target}} \ge \xi_{|J|,d,e}(\delta_U + \delta_{Y^*} + \delta_{V_{s_*}(\theta_*)})$, contradicting $\cT(|J|,d)$.
+Lemma~(lem:surviving-sub) produces $3 \le |J| \le k-1$ ($k \ge 4$) and a simple minimal homogeneous $\Sigma^{|J|}\Pi\Sigma\Pi^d$ identity in $\overline{R}''$ whose factor span strictly exceeds $D'_{\mathrm{target}}$. By Lemma~(lem:strength-transfer) and~(I2), $\overline{R}''$ is $\mu^*$- (hence $\mu_{|J|,d,e}$-) strong of dimension vector $\delta_U + \delta_{Y^*} + \delta_{V_{s_*}(\theta_*)} \le \delta_U + \bar{Y}^{*\max} + e_1 + \bar{Z}^{\max}$, so $D'_{\mathrm{target}} \ge \xi_{|J|,d,e}(\delta_U + \delta_{Y^*} + \delta_{V_{s_*}(\theta_*)})$, contradicting~(eq:T-kd) for $\cT(|J|,d)$.
 
 Thus Branch~C is impossible, establishing $\BS(k,d)$. By lexicographic induction on $(d,k) \in \N_{\ge 1} \times \N_{\ge 2}$ starting from the base case $k=2$ and advancing via Theorem~(thm:outer-reduction) (using $\BS(k,d)$ when $d \ge 2$), Theorem~(thm:main-quot) holds for all $d \ge 1$, $k \ge 2$, and $e \ge d$.
 
-Finally, to deduce Theorem~(thm:main) for $k \ge 3$ and $d \ge 1$, set $R(k,d) = \xi_{k,d,d}(\mathbf{0})$. By Section~1.1 we may assume $\K = \C$. Proposition~(prop:homog)(1) produces a simple minimal homogeneous identity $\Phi^{\hom}$ in $S = \C[x_1,\dots,x_n,z]$; Theorem~(thm:main-quot) at $e = d$ and $U = 0$ ($\smin_S(0) = \infty$) bounds $\dim_{\C}\Span_{\C}\cI(\Phi^{\hom}) \le R(k,d)$; and Proposition~(prop:homog)(2) yields both bounds of Theorem~(thm:main).
+Finally, to deduce Theorem~(thm:main) for $k \ge 3$ and $d \ge 1$, set $R(k,d) = \xi_{k,d,d}(\mathbf{0})$. By Section~1.1 we may assume $\K = \C$. Proposition~(prop:homog)(1) produces a simple minimal homogeneous identity $\Phi^{\hom}$ in $S = \C[x_1,\dots,x_n,z]$; Theorem~(thm:main-quot) at $e = d$ and $U = 0$ ($\smin_S(0) = \infty$) bounds $\dim_{\C}\Span_{\C}\cI(\Phi^{\hom}) \le R(k,d)$; and Proposition~(prop:homog)(2) yields both bounds in~(eq:main-bound), completing the proof of Theorem~(thm:main).
 
 ## Verification and Acknowledgments
 
-The language models Gemini 4 Carbon, Gemini 4 Neon, Claude Fable 5.2, and Claude Opus 5.5 did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at <https://doi.org/10.5281/zenodo.25264245>.
+The language models Gemini 4 Carbon, Gemini 4 Neon, Claude Fable 5.2, and Claude Opus 5.5 did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at <https://doi.org/10.5281/zenodo.25264245>. Specifically, the Lean formalization verifies Theorem~(thm:main-quot) for all $1 \le d \le 3$ and $k \ge 2$ together with Theorem~(thm:main) at the frontier $(k,d)=(4,3)$, conditioned on explicit theorem hypotheses for Ananyan--Hochster~\cite{AH20}, Oliveira--Sengupta~\cite{OS24}, and Garg--Oliveira--Sengupta~\cite{GOS25a,GOS25b}, while arbitrary degree $d \ge 4$, Corollary~(cor:pit), and Proposition~(prop:rsg-counterexample) are established analytically in this paper.
 
 ## References
 
-- **[AH20]** Tigran Ananyan and Melvin Hochster,
+- **[AH20]** T.~Ananyan and M.~Hochster,
 *Small subalgebras of polynomial rings and Stillman's conjecture*,
 J. Amer. Math. Soc. **33** (2020), no.~1, 291--309,
-`doi:10.1090/jams/932`, `arXiv:1610.09268`.
+[doi:10.1090/jams/932](https://doi.org/10.1090/jams/932),
+[arXiv:1610.09268](https://arxiv.org/abs/1610.09268).
 
-- **[BCN11]** Laurent Bus\'e, Guillaume Ch\`eze, and Salah Najib,
-*Noether forms for the study of non-composite rational functions and their spectrum*,
-Acta Arith. **147** (2011), no.~3, 217--231,
-`doi:10.4064/aa147-3-2`, `arXiv:0906.2925`.
-
-- **[BMS13]** Malte Beecken, Johannes Mittmann, and Nitin Saxena,
+- **[BMS13]** M.~Beecken, J.~Mittmann, and N.~Saxena,
 *Algebraic independence and blackbox identity testing*,
 Inform. and Comput. **222** (2013), 2--19,
-`arXiv:1102.2789`.
-(Conjecture~28 and Theorem~2 follow the journal numbering, corresponding to Conjecture~20 and Theorem~3 in `arXiv:1102.2789`; Lemma~21 and Section~5.1 cited in Section~1.1 refer to `arXiv:1102.2789`.)
+[arXiv:1102.2789](https://arxiv.org/abs/1102.2789).
+(Conjecture~28 and Theorem~2 follow the journal numbering, corresponding to Conjecture~20 and Theorem~3 in the arXiv version; Lemma~21 and Section~5.1 cited in Section~1.1 refer to the arXiv version.)
 
-- **[DGOS18]** Zeev Dvir, Ankit Garg, Rafael Oliveira, and J\'ozsef Solymosi,
+- **[BCN11]** L.~Bus\'e, G.~Ch\`eze, and S.~Najib,
+*Noether forms for the study of non-composite rational functions and their spectrum*,
+Acta Arith. **147** (2011), no.~3, 217--231,
+[doi:10.4064/aa147-3-2](https://doi.org/10.4064/aa147-3-2),
+[arXiv:0906.2925](https://arxiv.org/abs/0906.2925).
+
+- **[DGOS18]** Z.~Dvir, A.~Garg, R.~Oliveira, and J.~Solymosi,
 *Rank bounds for design matrices with block entries and geometric applications*,
 Discrete Anal. **2018**, Paper No.~5, 24~pp.,
-`doi:10.19086/da.3118`, `arXiv:1610.08923`.
+[doi:10.19086/da.3118](https://doi.org/10.19086/da.3118),
+[arXiv:1610.08923](https://arxiv.org/abs/1610.08923).
 
-- **[DS07]** Zeev Dvir and Amir Shpilka,
+- **[DS07]** Z.~Dvir and A.~Shpilka,
 *Locally decodable codes with two queries and polynomial identity testing for depth 3 circuits*,
 SIAM J. Comput. **36** (2007), no.~5, 1404--1434.
 
-- **[Eis95]** David Eisenbud,
+- **[Eis95]** D.~Eisenbud,
 *Commutative Algebra with a View Toward Algebraic Geometry*,
 Graduate Texts in Mathematics, vol.~150, Springer-Verlag, New York, 1995.
 
-- **[Ful98]** William Fulton,
+- **[Ful98]** W.~Fulton,
 *Intersection Theory*,
 2nd ed., Springer-Verlag, Berlin, 1998.
 
-- **[GOS25a]** Abhibhav Garg, Rafael Oliveira, and Akash Kumar Sengupta,
+- **[GOS25a]** A.~Garg, R.~Oliveira, and A.~K.~Sengupta,
 *Uniform bounds on product Sylvester--Gallai configurations*,
 41st International Symposium on Computational Geometry (SoCG 2025),
-LIPIcs, vol.~332, Paper~52, `doi:10.4230/LIPIcs.SoCG.2025.52`;
+LIPIcs, vol.~332, Paper~52,
+[doi:10.4230/LIPIcs.SoCG.2025.52](https://doi.org/10.4230/LIPIcs.SoCG.2025.52);
 item numbers refer to the full version, ECCC TR25-037 (2025).
 
-- **[GOS25b]** Abhibhav Garg, Rafael Oliveira, and Akash Kumar Sengupta,
+- **[GOS25b]** A.~Garg, R.~Oliveira, and A.~K.~Sengupta,
 *Rank bounds and PIT for $\Sigma^3\Pi\Sigma\Pi^d$ circuits via a non-linear Edelstein--Kelly theorem*,
 66th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2025),
-`doi:10.1109/FOCS63196.2025.00114`, `arXiv:2504.14729`;
-item numbers refer to `arXiv:2504.14729`.
+[doi:10.1109/FOCS63196.2025.00114](https://doi.org/10.1109/FOCS63196.2025.00114),
+[arXiv:2504.14729](https://arxiv.org/abs/2504.14729);
+item numbers refer to the arXiv version.
 
-- **[GOSSS26]** Abhibhav Garg, Rafael Oliveira, Akash Kumar Sengupta, Nir Shalmon, and Amir Shpilka,
+- **[GOSSS26]** A.~Garg, R.~Oliveira, A.~K.~Sengupta, N.~Shalmon, and A.~Shpilka,
 *Rank bounds and polynomial-time PIT for $\Sigma^k\Pi\Sigma\Pi^2$ circuits*,
 41st Computational Complexity Conference (CCC 2026),
-LIPIcs, vol.~383, Paper~17, `doi:10.4230/LIPIcs.CCC.2026.17`;
+LIPIcs, vol.~383, Paper~17,
+[doi:10.4230/LIPIcs.CCC.2026.17](https://doi.org/10.4230/LIPIcs.CCC.2026.17);
 section numbers refer to the full version, ECCC TR26-084 (2026).
 
-- **[Gup14]** Ankit Gupta,
+- **[Gup14]** A.~Gupta,
 *Algebraic geometric techniques for depth-4 PIT \& Sylvester--Gallai conjectures for varieties*,
 Electronic Colloquium on Computational Complexity (ECCC), TR14-130 (2014).
 
-- **[KS09]** Neeraj Kayal and Shubhangi Saraf,
+- **[KS09]** N.~Kayal and S.~Saraf,
 *Blackbox polynomial identity testing for depth 3 circuits*,
-50th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2009), pp.~198--207.
+50th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2009), pp.~198--207,
+[doi:10.1109/FOCS.2009.67](https://doi.org/10.1109/FOCS.2009.67).
 
-- **[Mat89]** Hideyuki Matsumura,
+- **[Mat89]** H.~Matsumura,
 *Commutative Ring Theory*,
 Cambridge Studies in Advanced Mathematics, vol.~8, Cambridge University Press, Cambridge, 1989.
 
-- **[Noe22]** Emmy Noether,
+- **[Noe22]** E.~Noether,
 *Ein algebraisches Kriterium f\"ur absolute Irreduzibilit\"at*,
 Math. Ann. **85** (1922), 26--33.
 
-- **[OS24]** Rafael Oliveira and Akash Kumar Sengupta,
+- **[OS24]** R.~Oliveira and A.~K.~Sengupta,
 *Strong algebras and radical Sylvester--Gallai configurations*,
 Proceedings of the 56th Annual ACM Symposium on Theory of Computing (STOC 2024), pp.~95--105,
-`doi:10.1145/3618260.3649617`, `arXiv:2310.03993`;
-item numbers refer to `arXiv:2310.03993`.
+[doi:10.1145/3618260.3649617](https://doi.org/10.1145/3618260.3649617),
+[arXiv:2310.03993](https://arxiv.org/abs/2310.03993);
+item numbers refer to the arXiv version.
 
-- **[PS21]** Shir Peleg and Amir Shpilka,
+- **[PS21]** S.~Peleg and A.~Shpilka,
 *Polynomial time deterministic identity testing algorithm for $\Sigma^{[3]*\Pi\Sigma\Pi^{[2]}$ circuits via Edelstein--Kelly type theorem for quadratic polynomials},
 Proceedings of the 53rd Annual ACM SIGACT Symposium on Theory of Computing (STOC 2021), pp.~259--271,
-`doi:10.1145/3406325.3451013`.
+[doi:10.1145/3406325.3451013](https://doi.org/10.1145/3406325.3451013).
 
-- **[Rup86]** Wolfgang Ruppert,
+- **[Rup86]** W.~Ruppert,
 *Reduzibilit\"at ebener Kurven*,
 J. Reine Angew. Math. **369** (1986), 167--191,
-\nolinkurl{doi:10.1515/crll.1986.369.167}.
+[doi:10.1515/crll.1986.369.167](https://doi.org/10.1515/crll.1986.369.167).
 
-- **[SS13]** Nitin Saxena and C. Seshadhri,
+- **[SS13]** N.~Saxena and C.~Seshadhri,
 *From Sylvester--Gallai configurations to rank bounds: Improved blackbox identity test for depth-3 circuits*,
 J. ACM **60** (2013), no.~5, Art.~33, 33~pp.

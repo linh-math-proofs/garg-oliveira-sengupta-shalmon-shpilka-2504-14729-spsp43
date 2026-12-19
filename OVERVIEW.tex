@@ -1,10 +1,11 @@
 \documentclass[11pt]{article}
 
-\usepackage{amsmath,amssymb,booktabs,array}
 \usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array,xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
-\usepackage[hidelinks,
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=green!40!black,urlcolor=blue!45!black,
   pdftitle={Overview: Constant Algebraic Rank Bounds for Simple Minimal Sigma-k Pi Sigma Pi-d Identities in Characteristic Zero},
   pdfauthor={Linh V. H. Le}
 ]{hyperref}
@@ -28,7 +29,7 @@
 
 {\raggedright\large\bfseries Rank Bounds for Simple Minimal $\Sigma^k\Pi\Sigma\Pi^d$ Identities in Characteristic Zero\par}
 \vspace{1pt}
-{\small\emph{Specialist Overview} \quad---\quad Linh V.\ H.\ Le \quad (companion to \emph{Research Note}; \texttt{arXiv:2504.14729} \& CCC 2026)\par}
+{\small\emph{Specialist Overview} \quad---\quad Linh V.\ H.\ Le \quad (companion to \emph{Research Note}; \href{https://arxiv.org/abs/2504.14729}{arXiv:2504.14729} \& CCC 2026)\par}
 
 \vspace{2pt}
 \hrule
@@ -47,7 +48,7 @@ Prior work resolved $d=1$, $(3,2)$, $k=3$, and $d=2$, stopping at $(k,d)=(4,3)$,
 \vspace{1pt}
 {\centering
 \begin{tikzpicture}[
-  xscale=1.0, yscale=0.76,
+  xscale=1.0, yscale=0.73,
   box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=2.2pt, fill=blue!5},
   win/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=2.2pt, fill=green!8},
   contra/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=2.2pt, fill=red!7},
@@ -96,6 +97,6 @@ Prior work resolved $d=1$, $(3,2)$, $k=3$, and $d=2$, stopping at $(k,d)=(4,3)$,
 \vspace{1pt}
 
 \textbf{Trust Boundary.}
-The Research Note proves Theorem~1.1 (all $k,d \in \N$), Corollary~1.2, and Proposition~1.3 analytically from published results ([AH20], [OS24], [GOS25a] SoCG/ECCC TR25-037, [DGOS18], [BCN11], [Mat89], [Eis95], [Ful98], [BMS13]). The archived Lean formalization (22 sorry-free modules, standard axioms only) verifies Theorem~3.1 ($1 \le d \le 3, k \ge 2$) and Theorem~1.1 at $(4,3)$ conditional on explicit packages for [AH20], [OS24], and [GOS25a, GOS25b] (elementary quadratic/cubic bounds at $d \le 3$); $R(k,d)$ is Stillman tower-type.
+Theorem~1.1 (all $k,d \in \N$), Corollary~1.2, and Proposition~1.3 are proved analytically from published results (Ananyan--Hochster 2020, Oliveira--Sengupta 2024, Garg--Oliveira--Sengupta 2025 SoCG, Dvir--Garg--Oliveira--Solymosi 2018, Bus\'e--Ch\`eze--Najib 2011, Matsumura 1989, Eisenbud 1995, Fulton 1998, Beecken--Mittmann--Saxena 2013). The Lean formalization (22 sorry-free modules, standard axioms only) verifies Theorem~3.1 ($1 \le d \le 3, k \ge 2$) and Theorem~1.1 at $(4,3)$ conditional on explicit Ananyan--Hochster, Oliveira--Sengupta, and Garg--Oliveira--Sengupta packages (elementary $d \le 3$ bounds); $R(k,d)$ is Stillman tower-type.
 
 \end{document}
